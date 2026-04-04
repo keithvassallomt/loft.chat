@@ -5,7 +5,7 @@ export const navigationItems = [
   { id: 'features', icon: LayoutGrid, label: 'Features', excerpt: 'We\'ve built Loft to feel entirely like it belongs...' },
   { id: 'download', icon: Download, label: 'Download', excerpt: 'Loft is available on almost every Linux distribution natively!' },
   { id: 'privacy', icon: Shield, label: 'Privacy Policy', excerpt: 'Loft is 100% open-source and does not track you.' },
-  { id: 'docs', icon: Book, label: 'Docs', excerpt: 'User documentation', external: '/docs' },
+  { id: 'docs', icon: Book, label: 'Docs', excerpt: 'User documentation', external: 'https://docs.loft.chat' },
 ];
 
 const now = new Date();
