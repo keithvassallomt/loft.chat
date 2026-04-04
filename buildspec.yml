@@ -1,0 +1,31 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+    commands:
+      - echo "Installing dependencies..."
+      - npm ci
+  build:
+    commands:
+      - echo "Building main application..."
+      - npm run build
+      - echo "Building documentation..."
+      - npm run docs:build
+  post_build:
+    commands:
+      - echo "Build completed on $(date)"
+
+      # Deploy main site to loft.chat S3 bucket
+      - echo "Deploying main site to S3..."
+      - aws s3 sync dist/ s3://loft.chat --delete
+
+      # Deploy docs to docs.loft.chat S3 bucket
+      - echo "Deploying docs to S3..."
+      - aws s3 sync docs/.vitepress/dist/ s3://docs.loft.chat --delete
+
+      # Invalidate CloudFront distributions
+      - echo "Invalidating CloudFront caches..."
+      - aws cloudfront create-invalidation --distribution-id E1KDH697P1OEIO --paths "/*"
+      - aws cloudfront create-invalidation --distribution-id EAUO4X3KJZ51M --paths "/*"
