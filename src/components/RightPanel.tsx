@@ -75,7 +75,7 @@ export function RightPanel({ isOpen, onClose }: RightPanelProps) {
           ) : (
             <p className="info-text">Failed to load latest release.</p>
           )}
-          <a href="https://friendlyhub.org/apps/chat.loft.loft" target="_blank" rel="noreferrer" style={{ marginTop: '16px', display: 'block' }}>
+          <a href="https://friendlyhub.org/apps/chat.loft.Loft" target="_blank" rel="noreferrer" style={{ marginTop: '16px', display: 'block' }}>
             <img src="/friendlyhub-badge-black.svg" alt="Get it on FriendlyHub" className="friendly-badge friendlyhub-badge friendly-badge-black" />
             <img src="/friendlyhub-badge-white.svg" alt="Get it on FriendlyHub" className="friendly-badge friendlyhub-badge friendly-badge-white" />
           </a>
