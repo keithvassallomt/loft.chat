@@ -1,6 +1,6 @@
 # What is Loft?
 
-Loft is a desktop integration layer for messaging web apps on Linux. It gives you proper desktop apps for **WhatsApp**, **Facebook Messenger**, **Slack**, and **Telegram** — complete with voice/video calling, system tray icons, badge counts, and desktop notifications.
+Loft is a desktop integration layer for messaging web apps on Linux. It gives you proper desktop apps for **WhatsApp**, **Facebook Messenger**, **Slack**, **Telegram**, **NextCloud Talk**, and **Element (Matrix)** — complete with voice/video calling, system tray icons, badge counts, and desktop notifications.
 
 ![Loft Manager — Light](/screenshots/main_light.png){style="max-width: 360px"}
 ![Loft Manager — Dark](/screenshots/main_dark.png){style="max-width: 360px"}

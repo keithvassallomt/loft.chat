@@ -9,10 +9,12 @@ interface ChatMessage {
   author: string;
   time: string;
   content: string;
+  footer?: string;
   isUser: boolean;
   image?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   carousel?: any[];
+  serviceIcons?: { name: string; src: string }[];
 }
 
 const botReplies = [
@@ -269,8 +271,10 @@ export function ChatArea({ onOpenMobileMenu, onToggleRightPanel, activeSection }
                 author={msg.author}
                 time={msg.time}
                 content={msg.content}
+                footer={msg.footer}
                 image={msg.image}
                 carousel={msg.carousel}
+                serviceIcons={msg.serviceIcons}
                 isUser={msg.isUser}
               />
             </div>

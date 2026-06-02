@@ -11,6 +11,8 @@ Loft writes log files for every component:
 | Messenger daemon | `~/.local/share/loft/logs/messenger.log` |
 | Slack daemon | `~/.local/share/loft/logs/slack.log` |
 | Telegram daemon | `~/.local/share/loft/logs/telegram.log` |
+| NextCloud Talk daemon | `~/.local/share/loft/logs/talk.log` |
+| Element daemon | `~/.local/share/loft/logs/element.log` |
 | Native messaging relay | `~/.local/share/loft/logs/native-messaging.log` |
 | Combined tray | `~/.local/share/loft/logs/tray.log` |
 

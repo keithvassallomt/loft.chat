@@ -51,7 +51,7 @@ chmod +x Loft-*.AppImage
 ## Installing a Service
 
 1. Launch Loft from your application menu (or run `loft` in a terminal)
-2. You'll see a list of available services: WhatsApp, Messenger, Slack, and Telegram
+2. You'll see a list of available services: WhatsApp, Messenger, Slack, Telegram, NextCloud Talk, and Element (Matrix)
 3. Click on a service to open its details page
 4. Click **Install** — Loft will set up the Chrome extension, create a desktop entry, and configure native messaging
 5. The service is now available in your application menu
@@ -89,7 +89,7 @@ Open the service settings in Loft Manager and click **Uninstall**. You'll be ask
 
 ```
 loft                        Launch the manager GUI
-loft --service <name>       Run a service daemon (whatsapp, messenger, slack, telegram)
+loft --service <name>       Run a service daemon (whatsapp, messenger, slack, telegram, talk, element)
 loft --service <name> --minimized   Start with window hidden in tray
 loft -v / --verbose         Enable verbose logging (debug/trace output)
 ```

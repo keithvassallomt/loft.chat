@@ -31,6 +31,8 @@ Each Loft service daemon exposes a D-Bus interface on the session bus, allowing 
 | Messenger | `chat.loft.Messenger` | `/chat/loft/Messenger` |
 | Slack | `chat.loft.Slack` | `/chat/loft/Slack` |
 | Telegram | `chat.loft.Telegram` | `/chat/loft/Telegram` |
+| NextCloud Talk | `chat.loft.NextCloudTalk` | `/chat/loft/NextCloudTalk` |
+| Element | `chat.loft.Element` | `/chat/loft/Element` |
 
 ## Examples
 
@@ -96,7 +98,7 @@ Check if any service has unread messages:
 
 ```bash
 #!/bin/bash
-for service in WhatsApp Messenger Slack Telegram; do
+for service in WhatsApp Messenger Slack Telegram NextCloudTalk Element; do
   status=$(gdbus call --session \
     --dest "chat.loft.$service" \
     --object-path "/chat/loft/$service" \

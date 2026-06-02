@@ -46,4 +46,4 @@ If Chrome crashes or is killed externally, the daemon detects the process exit a
 
 ## Why Not Chromium?
 
-Open-source Chromium builds lack the proprietary codecs (H.264, AAC) required for voice and video calling in WhatsApp, Messenger, and Slack. Only Google Chrome bundles these codecs, which is why Loft requires it.
+Open-source Chromium builds lack the proprietary codecs (H.264, AAC) required for voice and video calling across the supported services (WhatsApp, Messenger, Slack, Telegram, NextCloud Talk, and Element). Only Google Chrome bundles these codecs, which is why Loft requires it.

@@ -25,9 +25,18 @@ export const messages = [
     author: 'Loft Bot',
     time: loadTime,
     content: `### Welcome to Loft! 🚀
-Loft is a free, open-source Linux desktop app that turns web-based messaging services (like WhatsApp, Facebook Messenger, Slack, and Telegram) into **proper desktop applications** with full functionality!
-    
-> Unlike electron wrappers, Loft uses a real **Google Chrome** instance to ensure voice and video calling work flawlessly, paired with a Rust-based system daemon to provide native desktop integration like system tray icons and notifications!`,
+Loft is a free, open-source Linux desktop app that turns web-based messaging services into **proper desktop applications** with full functionality!
+
+Loft currently supports the following services:`,
+    serviceIcons: [
+      { name: 'Facebook Messenger', src: '/services/messenger.svg' },
+      { name: 'WhatsApp', src: '/services/whatsapp.svg' },
+      { name: 'Slack', src: '/services/slack.svg' },
+      { name: 'Telegram', src: '/services/telegram.svg' },
+      { name: 'NextCloud Talk', src: '/services/talk.svg' },
+      { name: 'Element (Matrix)', src: '/services/element.svg' },
+    ],
+    footer: `> Unlike electron wrappers, Loft uses a real **Google Chrome** instance to ensure voice and video calling work flawlessly, paired with a Rust-based system daemon to provide native desktop integration like system tray icons and notifications!`,
     isUser: false,
   },
   {
