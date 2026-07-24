@@ -1,64 +1,32 @@
 # Tray Icons
 
-Every running Loft service gets a tray icon in your system tray. The tray icon provides quick access to common controls and displays badge counts for unread messages.
+Loft shows a single combined **Loft** icon in your system tray (or GNOME panel) — one icon, however many services you run. It carries an overlay for unread count and Do Not Disturb state across all of them, and its menu is where you show, hide, mute, and quit any service without opening the hub.
 
-## Individual Mode
+## The Loft menu
 
-By default, each service gets its own tray icon:
+**Left-click** the icon to open a menu listing every configured service:
 
-![Individual tray icons on GNOME](/screenshots/gnome_individual.png){style="max-width: 360px"}
+![Loft tray menu on GNOME](/screenshots/tray_menu.png){style="max-width: 340px"}
+![Loft tray menu on KDE](/screenshots/tray_menu_kde.png){style="max-width: 340px"}
 
-![Individual tray icons on KDE](/screenshots/kde_individual.png){style="max-width: 300px"}
+- A **Do Not Disturb** toggle at the top, for muting notifications globally
+- One row per service, each with:
+  - **Show / Hide** — toggle that service's window
+  - **Do Not Disturb** — mute just this service
+  - **Quit** — close that service's window (the account stays configured; it just isn't running)
+- **Settings** — opens the hub
+- **Quit Loft** — closes every window and exits Loft entirely
 
-Each icon shows:
+Launching a service moves its row up among the running services; quitting one moves it back down to the configured-but-not-running services you can relaunch from the same menu — either way, everything you've added stays listed in this one menu.
 
-- **Badge count** — a red dot or number overlay when there are unread messages
-- **DND indicator** — a slash overlay when Do Not Disturb is active
+## Tray backends
 
-**Left-click** the icon to toggle the window visibility (show/hide).
-
-**Right-click** opens a menu with:
-
-- **Show / Hide** — toggle window visibility
-- **Do Not Disturb** — suppress notifications for this service (persists across restarts)
-- **Quit** — shut down the daemon and Chrome process
-
-## Combined Mode
-
-You can merge all service icons into a single "Loft" icon. This is the default on GNOME and can be enabled on other desktops.
-
-![Combined tray icon on GNOME](/screenshots/gnome_unified.png){style="max-width: 300px"}
-
-![Combined tray icon on KDE](/screenshots/kde_unified.png){style="max-width: 300px"}
-
-The combined icon shows a unified menu with sections for each running service:
-
-- Service name with badge count
-- Show/Hide toggle
-- Do Not Disturb toggle per service
-
-Services register and unregister dynamically as daemons start and stop.
-
-To enable or disable combined mode, set `combine_tray_icons` in [global configuration](/guide/global-config).
-
-## GNOME Panel Icons
-
-On GNOME, Loft can use native panel icons via the Loft Shell Helper extension instead of SNI tray icons. This provides a more integrated experience:
-
-![GNOME individual panel icons](/screenshots/gnome_individual.png){style="max-width: 360px"}
-
-![GNOME combined panel icon](/screenshots/gnome_unified.png){style="max-width: 300px"}
-
-The panel icons support badge counts, DND state indicators, and the same show/hide controls as SNI icons.
-
-See [Desktop Environments](/guide/desktop-environments) for more on GNOME and KDE integration.
-
-## Tray Backend
-
-The tray backend is configurable via the `tray_backend` setting in [global configuration](/guide/global-config):
+Loft can render the icon two ways, controlled by `trayBackend` in [global configuration](/guide/global-config):
 
 | Value | Description |
 |-------|-------------|
-| `auto` | Automatic detection (GNOME → `gnome-panel`, others → `sni`) |
-| `gnome-panel` | Native GNOME Shell panel icons via Loft Shell Helper |
-| `sni` | KStatusNotifierItem protocol (works on KDE, GNOME with AppIndicator, etc.) |
+| `auto` | Detect automatically — `gnome-panel` on GNOME, `sni` everywhere else (default) |
+| `gnome-panel` | A native GNOME Shell panel button, driven by the Loft Shell Helper extension |
+| `sni` | A hand-rolled `StatusNotifierItem` tray icon (no native dependencies) — unread/DND state is composited onto the icon at runtime, and Loft retries with backoff if the tray host (`org.kde.StatusNotifierWatcher`) isn't up yet at login |
+
+Both backends drive the same menu described above — the layout is identical either way. See [Desktop Environments](/guide/desktop-environments) for more on GNOME and KDE integration.
