@@ -1,11 +1,5 @@
 # Getting Started
 
-## Prerequisites
-
-Loft requires **Google Chrome** (version 137 or later). Only Google Chrome is officially supported because proprietary codecs are needed for voice and video calling. Other Chromium-based browsers may work but are not guaranteed.
-
-If Chrome is not installed, the Loft Manager will show a prompt guiding you to install it.
-
 ## Installation
 
 ### Flatpak
@@ -50,46 +44,51 @@ chmod +x Loft-*.AppImage
 
 ## Installing a Service
 
-1. Launch Loft from your application menu (or run `loft` in a terminal)
-2. You'll see a list of available services: WhatsApp, Messenger, Slack, Telegram, NextCloud Talk, and Element (Matrix)
-3. Click on a service to open its details page
-4. Click **Install** — Loft will set up the Chrome extension, create a desktop entry, and configure native messaging
-5. The service is now available in your application menu
+1. Launch Loft from your application menu (or run `loft` in a terminal) — this opens the **hub**, Loft's manager window
+2. The hub's gallery lists the available services: WhatsApp, Messenger, Slack, Telegram, NextCloud Talk, and Element (Matrix)
+3. Click **Add** on a service to install it
 
-![Loft Manager](/screenshots/main_light.png){style="max-width: 360px"}
+That's it — Loft is one self-contained Electron app, so there's nothing else to set up: no browser extension, no messaging bridge to configure, no separate desktop entry to create by hand.
+
+![Loft Hub](/screenshots/hub_light.png){style="max-width: 360px"}
 
 ## Launching a Service
 
-Once installed, launch a service from your application menu (e.g. "Loft — WhatsApp") or from the terminal:
+Once installed, a service shows up in the hub with an **Open** button, and switching to it brings it into view inside Loft's single unified window alongside every other running service.
+
+You can also open (or focus) a service straight from the terminal:
 
 ```sh
 loft --service whatsapp
 ```
 
-Chrome will open in app mode with the messaging web app. A tray icon will appear in your system tray.
+Loft holds a single-instance lock, so this doesn't start a second copy of the app — it routes the request to the already-running Loft instance, which opens or focuses that service within it.
 
-![WhatsApp running in Loft](/screenshots/whatsapp_light.png)
+![The unified window in Loft](/screenshots/unified_window.png)
 
 ## Service Settings
 
-Click on an installed service in the Loft Manager to access its settings:
+Click the gear icon on an installed service in the hub to access its settings:
 
 ![Service Settings](/screenshots/service_settings.png){style="max-width: 300px"}
 
-- **Start at Login** — automatically launch the service when you log in
-- **Start Hidden** — start with the window hidden in the tray (only when autostarted)
-- **Show Loft Titlebar** — display the in-page toolbar with hide-to-tray and zoom controls
-- **Show Badges** — display unread message count on the tray icon
+- **Custom URL** — point Element or NextCloud Talk at a self-hosted instance instead of the public default
+- **Auto Open** — a three-way choice: **Disabled**, **On login**, or **On launching Loft**
+- **Show Badges** — display the unread message count on the tray icon
+- **Do Not Disturb** — suppress desktop notifications for this service (badge counts keep updating)
+- **Remove** — uninstall the service, with an option to also delete its login data
 
 ## Uninstalling a Service
 
-Open the service settings in Loft Manager and click **Uninstall**. You'll be asked whether to also delete login data and the Chrome profile for that service.
+Open the service's settings in the hub and click **Remove**. You'll be asked whether to also delete its login data.
 
 ## Command-Line Options
 
 ```
-loft                        Launch the manager GUI
-loft --service <name>       Run a service daemon (whatsapp, messenger, slack, telegram, talk, element)
-loft --service <name> --minimized   Start with window hidden in tray
-loft -v / --verbose         Enable verbose logging (debug/trace output)
+loft                                Launch the hub
+loft --service <name>               Open/focus a service (whatsapp, messenger, slack,
+                                     telegram, element, talk)
+loft --service <name> --minimized   Launch hidden in the tray (used when a service auto-opens
+                                     at login)
+loft -v / --verbose                 Enable verbose logging
 ```
