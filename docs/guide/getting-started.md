@@ -88,7 +88,7 @@ Open the service's settings in the hub and click **Remove**. You'll be asked whe
 loft                                Launch the hub
 loft --service <name>               Open/focus a service (whatsapp, messenger, slack,
                                      telegram, element, talk)
-loft --service <name> --minimized   Launch hidden in the tray (used when a service auto-opens
-                                     at login)
+loft --service <name> --minimized   Start that service hidden in the tray (runs in the
+                                     background; its window isn't shown)
 loft -v / --verbose                 Enable verbose logging
 ```
