@@ -24,8 +24,10 @@ export default defineConfig({
       {
         text: 'Features',
         items: [
+          { text: 'Unified View & Grid', link: '/guide/unified-view-grid' },
+          { text: 'Multiple Accounts', link: '/guide/multiple-accounts' },
           { text: 'Supported Services', link: '/guide/services' },
-          { text: 'Tray Icons', link: '/guide/tray-icons' },
+          { text: 'Tray Icon', link: '/guide/tray-icons' },
           { text: 'Notifications & Badges', link: '/guide/notifications' },
           { text: 'Window Behaviour', link: '/guide/window-behaviour' },
           { text: 'Desktop Environment Integration', link: '/guide/desktop-environments' },
@@ -36,8 +38,7 @@ export default defineConfig({
         items: [
           { text: 'Global Settings', link: '/guide/global-config' },
           { text: 'Per-Service Settings', link: '/guide/service-config' },
-          { text: 'Autostart', link: '/guide/autostart' },
-          { text: 'Chrome Detection', link: '/guide/chrome' },
+          { text: 'Auto Open & Autostart', link: '/guide/autostart' },
         ],
       },
       {
@@ -45,6 +46,7 @@ export default defineConfig({
         items: [
           { text: 'D-Bus Interface', link: '/guide/dbus' },
           { text: 'Flatpak', link: '/guide/flatpak' },
+          { text: 'Developer Mode', link: '/guide/developer-mode' },
           { text: 'Troubleshooting', link: '/guide/troubleshooting' },
         ],
       },
