@@ -1,6 +1,10 @@
 # Supported Services
 
-Loft supports six messaging services. Each gets its own Chrome profile, tray icon, `.desktop` entry, and daemon instance.
+Loft supports six messaging services. Each one renders **in-process**, in its own Electron **session partition** (`persist:<id>`) — not a separate browser profile — so logins, cookies, and cache stay isolated per service. There's no per-service daemon: one Loft process hosts every installed service, each in its own `WebContentsView` inside the shared window.
+
+::: tip
+Loft can hold more than one account of the same service — a personal and a work Slack, two WhatsApp numbers. See [Multiple Accounts](/guide/multiple-accounts) for how kinds and instances work.
+:::
 
 ## WhatsApp
 
@@ -8,25 +12,25 @@ Loft supports six messaging services. Each gets its own Chrome profile, tray ico
 |---|---|
 | **URL** | `https://web.whatsapp.com/` |
 | **Voice/Video Calling** | Yes |
-| **Notifications** | Chrome native notifications (via `Notification` API) |
-| **Badges** | Extracted from page title |
+| **Notifications** | Sandboxed preload override |
+| **Badges** | Extracted from `aria-label`/title |
 
-WhatsApp works with Chrome's built-in notification system. Loft intercepts these notifications to add Do Not Disturb support and forwards metadata to the daemon for desktop notification display with avatars.
+WhatsApp's badge count is read from the chat list's `aria-label`/title attributes. Notifications go through the sandboxed preload's `Notification` override, which relays them to the main process for desktop display with Do Not Disturb support and avatars.
 
 ## Facebook Messenger
 
 | | |
 |---|---|
-| **URL** | `https://facebook.com/messages/` |
+| **URL** | `https://www.facebook.com/messages/` |
 | **Voice/Video Calling** | Yes |
-| **Notifications** | DOM scraping with conversation linking |
-| **Badges** | Extracted from DOM unread count |
+| **Notifications** | DOM scrape-only, with conversation linking |
+| **Badges** | Extracted from unread conversation count |
 
 Messenger receives special treatment in Loft:
 
-- The Facebook navigation banner is removed so content fills the full viewport
-- Notifications are scraped from the DOM rather than using Chrome's notification API, providing conversation links for click-to-navigate
-- Notification avatars are cached locally for reuse
+- The Facebook navigation banner is de-chromed so content fills the window
+- Notifications are DOM-scrape-only — Messenger's own native notifications are suppressed rather than relayed, to avoid showing the same message twice
+- Scraped notifications carry conversation links for click-to-navigate
 
 ## Slack
 
@@ -34,10 +38,10 @@ Messenger receives special treatment in Loft:
 |---|---|
 | **URL** | `https://app.slack.com/client/` |
 | **Voice/Video Calling** | Yes (Huddles) |
-| **Notifications** | Intercepted and re-created with avatar icons |
-| **Badges** | Extracted from page favicon/title |
+| **Notifications** | Sandboxed preload override, with avatar scan |
+| **Badges** | Extracted from unread channel rows |
 
-Slack notifications are intercepted at the browser level and re-created with proper avatar icons scraped from the Slack sidebar. This enables richer desktop notifications with sender profile pictures.
+Slack notifications go through the same preload override as WhatsApp, with sender avatars scanned from the Slack sidebar and attached to the desktop notification.
 
 ## Telegram
 
@@ -45,21 +49,10 @@ Slack notifications are intercepted at the browser level and re-created with pro
 |---|---|
 | **URL** | `https://web.telegram.org/a/` |
 | **Voice/Video Calling** | Yes |
-| **Notifications** | Chrome native notifications (via `Notification` API) |
-| **Badges** | Extracted from page title |
+| **Notifications** | DOM scrape-only |
+| **Badges** | Extracted from unread conversation count |
 
-Telegram uses Chrome's built-in notification system, similar to WhatsApp.
-
-## NextCloud Talk
-
-| | |
-|---|---|
-| **URL** | `https://cloud.nextcloud.com/apps/spreed/` (self-hosted) |
-| **Voice/Video Calling** | Yes |
-| **Notifications** | Intercepted and re-created with avatar icons |
-| **Badges** | Extracted from the conversation list |
-
-NextCloud Talk is always self-hosted, so there is no central instance like the others. Point Loft at your own instance by setting a **custom URL** for the service. Loft intercepts Talk's notifications and replaces the generic Talk app icon with the correct sender avatar scraped from the conversation list (avatars are fetched in-page and inlined since they require your NextCloud session cookie).
+Like Messenger, Telegram's native notifications are suppressed and Loft relies on DOM scraping instead, to avoid duplicate notifications.
 
 ## Element (Matrix)
 
@@ -67,11 +60,22 @@ NextCloud Talk is always self-hosted, so there is no central instance like the o
 |---|---|
 | **URL** | `https://app.element.io/` |
 | **Voice/Video Calling** | Yes |
-| **Notifications** | Intercepted and re-created with avatar icons |
-| **Badges** | Extracted from the page |
+| **Notifications** | Sandboxed preload override |
+| **Badges** | Extracted from `document.title` (`[N]`) |
 
-Element runs against the public `app.element.io` instance by default, or you can point Loft at a self-hosted Element Web deployment via a **custom URL**. Element serves avatars as `blob:` object URLs or authenticated Matrix media URLs that only the page can fetch, so Loft inlines them in-page before forwarding notifications to the daemon.
+Element runs against the public `app.element.io` instance by default, or you can point Loft at a self-hosted Element Web deployment via a **custom URL**. Its room list is virtualized with hashed CSS-module classes, so badges aren't DOM-scraped — instead Loft reads the unread room count Element itself writes into `document.title` as `[N]`. Notifications go through the standard preload override path, same as Slack and WhatsApp.
+
+## NextCloud Talk
+
+| | |
+|---|---|
+| **URL** | Self-hosted (`customUrl`) |
+| **Voice/Video Calling** | Yes |
+| **Notifications** | Sandboxed preload override |
+| **Badges** | Sum of `.counter-bubble__counter` values |
+
+NextCloud Talk is always self-hosted — there's no central instance like the others — so pointing Loft at your own server via a **custom URL** in the service's settings is effectively required. Talk's badge count sums every `.counter-bubble__counter` element in the conversation list (non-numeric or mention-only bubbles count as 1). Notifications go through the same preload override as Element and Slack; avatars are resolved in the **main process** via the service's authenticated session partition (`session.fetch`), since a NextCloud avatar URL needs your login cookie to load. The app header and sidebar are de-chromed so the conversation view fills the window.
 
 ## Adding a Service
 
-All six services are available in the Loft Manager. Click on a service to view its details page, then click Install. Each service is fully independent — you can install any combination of the six. For self-hosted services like NextCloud Talk and Element, you can set a custom URL pointing at your own instance.
+All six services are available from the hub. Click **Add a service** (or **Add another**, for a further account of one you already have) and pick one to install — installing a service is independent of any other, so you can add any combination. For self-hosted services like NextCloud Talk and Element, set a custom URL pointing at your own instance from that service's settings.
