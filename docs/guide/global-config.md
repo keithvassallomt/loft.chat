@@ -1,63 +1,91 @@
 # Global Settings
 
-Global configuration is stored at `~/.config/loft/config.toml`. This file is created automatically with sensible defaults.
+Global configuration lives in a single JSON file at `~/.config/loft/config.json`, created automatically the first time Loft runs. The same file also holds per-service settings, under a `services` map — see [Per-Service Settings](/guide/service-config) for those.
+
+Most of what's below can also be changed from the hub's Settings page or the tray menu; the file is there for hand-editing, scripting, and backups.
+
+::: tip
+`config.json` is whitelisted key by key when Loft reads it — an unrecognised key is silently dropped rather than rejected, so a typo doesn't stop Loft from starting, but it also won't do anything until you fix the name.
+:::
 
 ## Options
 
-### `chrome_path`
+### `trayBackend`
 
-Override the Chrome binary path. By default, Loft auto-detects Chrome (see [Chrome Detection](/guide/chrome)).
-
-```toml
-chrome_path = "/usr/bin/google-chrome-stable"
-```
-
-For Flatpak Chrome, use the Flatpak app ID:
-
-```toml
-chrome_path = "com.google.Chrome"
-```
-
-### `tray_backend`
-
-Controls how tray icons are displayed. Default: `"auto"`.
-
-```toml
-tray_backend = "auto"    # Detect automatically
-tray_backend = "gnome-panel"  # GNOME Shell panel icons
-tray_backend = "sni"     # KStatusNotifierItem (KDE, AppIndicator, etc.)
-```
+Controls how the tray icon is rendered. Default: `"auto"`.
 
 | Value | Description |
 |-------|-------------|
-| `auto` | GNOME → `gnome-panel`, all others → `sni` |
-| `gnome-panel` | Native panel icons via Loft Shell Helper extension |
-| `sni` | Standard SNI tray protocol |
+| `auto` | Detect automatically — `gnome-panel` on GNOME, `sni` everywhere else |
+| `gnome-panel` | A native GNOME Shell panel button, via the Loft Shell Helper extension |
+| `sni` | A `StatusNotifierItem` tray icon (KDE, AppIndicator, etc.) |
 
-### `combine_tray_icons`
-
-Merge all service icons into a single "Loft" tray icon. Default: `true` on GNOME, `false` elsewhere.
-
-```toml
-combine_tray_icons = true
+```json
+"trayBackend": "auto"
 ```
 
-See [Tray Icons](/guide/tray-icons#combined-mode) for details.
+See [Tray Icons](/guide/tray-icons) for what the menu itself looks like.
 
-### `skip_extension_prompt`
+### `globalDnd`
 
-Don't prompt to install the GNOME Shell extension. Default: `false`.
+Global Do Not Disturb — mutes notifications for every service at once, regardless of each service's own DND setting. This is the toggle at the top of the tray menu. Default: `false`.
 
-```toml
-skip_extension_prompt = true
+```json
+"globalDnd": true
 ```
+
+### `debug`
+
+Turns on developer mode: Shift+right-click inside a service opens Chromium's own developer menu (Inspect Element, DevTools). Absent or `false` = off. See [Developer Mode](/guide/developer-mode).
+
+```json
+"debug": true
+```
+
+### `reopenDetached`
+
+Whether a service you've detached into its own window (see [Unified View & Grid](/guide/unified-view-grid)) reopens that way the next time Loft starts. Absent means `true`. Set it to `false` to have every detached service sit back in the rail at startup instead — nothing is undetached, it's just parked until you show it.
+
+```json
+"reopenDetached": false
+```
+
+### `railOrder`
+
+The rail's icon order, as an array of service ids. Ids you haven't added, or that aren't listed here, sort after these in registry order. Loft keeps this in sync when you drag icons in the rail, so you'd only hand-edit it to force a specific order.
+
+```json
+"railOrder": ["whatsapp", "slack", "telegram"]
+```
+
+### `grid`
+
+The [grid view's](/guide/unified-view-grid) current arrangement — which services are tiled and how the space is split between them. Absent or `null` means an empty grid. This is a nested structure Loft writes and reads itself as you drag cells around; if it's ever corrupted by hand-editing, Loft discards it and starts with an empty grid rather than failing to launch.
+
+### `window`
+
+The Loft window's own position and size (`x`, `y`, `width`, `height`). Saved automatically whenever you move or resize the window. There's no zoom here — zoom is per service, stored under `services.<id>.window` (see [Per-Service Settings](/guide/service-config)).
+
+### `configVersion`
+
+An internal schema version Loft uses to gate one-time migrations between releases. Loft manages this itself — leave it alone.
+
+## Appearance
+
+Loft follows your desktop's light/dark theme automatically. There's no appearance or theme key to set.
 
 ## Example
 
-```toml
-# ~/.config/loft/config.toml
-
-chrome_path = "/usr/bin/google-chrome-stable"
-tray_backend = "auto"
-combine_tray_icons = false
+```json
+{
+  "trayBackend": "auto",
+  "globalDnd": false,
+  "reopenDetached": true,
+  "railOrder": ["whatsapp", "slack", "telegram"],
+  "window": { "x": 120, "y": 80, "width": 1200, "height": 800 },
+  "services": {
+    "whatsapp": {},
+    "slack": { "dnd": true }
+  }
+}
 ```

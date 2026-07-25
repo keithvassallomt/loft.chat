@@ -1,83 +1,125 @@
 # Per-Service Settings
 
-Each installed service has its own configuration file at `~/.config/loft/services/<name>.toml` (e.g. `whatsapp.toml`, `messenger.toml`).
+Each installed account's settings live inside the same `~/.config/loft/config.json`, under `services.<id>` — one object per account. `<id>` is the account's instance id: the bare kind id for a first account (`whatsapp`), `<kind>-2` for a second, and so on. See [Global Settings](/guide/global-config) for the top-level keys, and [Multiple Accounts](/guide/multiple-accounts) for how instance ids work.
 
-These settings can also be changed from the Loft Manager GUI or via [D-Bus](/guide/dbus).
+These settings can also be changed from that account's settings in the hub, or at runtime over [D-Bus](/guide/dbus).
 
 ## Options
 
-### `autostart`
+### `kind`
 
-Start the service automatically at login. Default: `false`.
+Which registry kind (WhatsApp, Slack, …) this account is. Absent means the id itself — every config from before multiple accounts existed already satisfies this, which is why it needed no migration.
 
-```toml
-autostart = true
+```json
+"kind": "slack"
 ```
 
-See [Autostart](/guide/autostart) for details.
+### `name`
 
-### `start_hidden`
+The account's display name, shown in the rail, tray, and titlebar. Absent means the kind's default name (or a numbered variant, like "WhatsApp 2", for a second instance).
 
-Start with the window hidden in the tray. Only applies when the service is autostarted — manual launches always show the window. Default: `false`.
+```json
+"name": "Work Slack"
+```
 
-```toml
-start_hidden = true
+### `icon`
+
+Which icon this account shows: `"brand"` (the app's own logo), a pastel colour-variant key such as `"rose"`, or `"custom"` for an image file you've picked yourself. Absent means `"brand"`. Set from the hub's icon picker — useful for telling two accounts of the same kind apart.
+
+```json
+"icon": "rose"
+```
+
+### `customUrl`
+
+Overrides the kind's default URL — required for NextCloud Talk (which has no central instance) and optional for Element, to point at a self-hosted instance instead of `app.element.io`.
+
+```json
+"customUrl": "https://talk.example.com"
+```
+
+### `autoOpen`
+
+The **Auto Open** setting, a three-way choice. Absent means disabled.
+
+| Value | Behaviour |
+|-------|-----------|
+| absent | Disabled — never opens on its own |
+| `"login"` | Runs in the background from login onward — Loft itself starts automatically |
+| `"launch"` | Loads only when you open Loft, not at login |
+
+```json
+"autoOpen": "login"
 ```
 
 ::: tip
-This is useful for services you want running in the background for notifications but don't need visible immediately at login.
+There's no separate "start Loft at login" toggle — autostart is derived from these flags. If any service is set to **On login**, Loft creates its own login autostart entry; if none are, it doesn't.
 :::
 
-### `do_not_disturb`
+### `dnd`
 
-Suppress desktop notifications for this service. Badge counts continue to update. Default: `false`.
+Per-service Do Not Disturb — suppresses notifications for this account only, independent of `globalDnd`. Badge counts keep updating either way. Default: `false`.
 
-```toml
-do_not_disturb = true
+```json
+"dnd": true
 ```
 
-### `show_titlebar`
+### `badgesEnabled`
 
-Display the Loft in-page toolbar with hide-to-tray and zoom controls. Default: `true`.
+Shows this account's unread count as a badge (tray overlay, titlebar). `GetStatus()` over D-Bus still reports the real count even when this is off. Default: `true`.
 
-```toml
-show_titlebar = true
+```json
+"badgesEnabled": false
 ```
 
-### `badges_enabled`
+### `detached`
 
-Show unread message count on the tray icon. Default: `true`.
+Reopens this account in its own top-level window instead of the unified Loft window's rail. See [Unified View & Grid](/guide/unified-view-grid) — a service can't be both detached and placed in the grid at once. Default: `false`.
 
-```toml
-badges_enabled = true
+```json
+"detached": true
 ```
+
+### `launcher`
+
+Writes a `.desktop` launcher for this account under `~/.local/share/applications/`, so it shows up in your app grid/menu on its own. Opt-in — absent or `false` means no launcher.
+
+```json
+"launcher": true
+```
+
+### `window`
+
+This account's own window bounds and zoom (`x`, `y`, `width`, `height`, `zoom`), saved automatically. Zoom ranges 30%–300% (`0.3`–`3.0`).
 
 ## Example
 
-```toml
-# ~/.config/loft/services/whatsapp.toml
-
-autostart = true
-start_hidden = false
-do_not_disturb = false
-show_titlebar = true
-badges_enabled = true
+```json
+{
+  "services": {
+    "slack-2": {
+      "kind": "slack",
+      "name": "Work Slack",
+      "icon": "rose",
+      "autoOpen": "login",
+      "dnd": false,
+      "badgesEnabled": true,
+      "detached": true
+    }
+  }
+}
 ```
 
 ## Changing Settings at Runtime
 
-Running daemons pick up configuration changes via D-Bus. You can update settings without restarting:
+Running services pick up config changes over D-Bus, without a restart. Every account exports its own object under the single `chat.loft.Loft` bus name:
 
 ```sh
 # Toggle DND for Slack
 gdbus call --session \
-  --dest chat.loft.Slack \
+  --dest chat.loft.Loft \
   --object-path /chat/loft/Slack \
   --method chat.loft.Service.SetDnd true
-
-# Hide the titlebar for Messenger
-gdbus call --session \
-  --dest chat.loft.Messenger \
-  --object-path /chat/loft/Messenger \
-  --method chat.loft.Service.SetShowTitlebar false
 ```
+
+See [D-Bus Interface](/guide/dbus) for the full method list and how object paths map to accounts.
