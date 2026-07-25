@@ -6,8 +6,8 @@ Loft shows a single combined **Loft** icon in your system tray (or GNOME panel) 
 
 **Left-click** the icon to open a menu listing every configured service:
 
-![Loft tray menu on GNOME](/screenshots/tray_menu.png){style="max-width: 340px"}
-![Loft tray menu on KDE](/screenshots/tray_menu_kde.png){style="max-width: 340px"}
+![Loft tray menu on GNOME](/screenshots/tray_menu.webp){style="max-width: 340px"}
+![Loft tray menu on KDE](/screenshots/tray_menu_kde.webp){style="max-width: 340px"}
 
 - A **Do Not Disturb** toggle at the top, for muting notifications globally
 - One row per service, each with:

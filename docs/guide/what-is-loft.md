@@ -2,8 +2,8 @@
 
 Loft is a desktop integration layer for messaging web apps on Linux. It gives you proper desktop apps for **WhatsApp**, **Facebook Messenger**, **Slack**, **Telegram**, **NextCloud Talk**, and **Element (Matrix)** — complete with voice/video calling, a combined system tray icon, badge counts, and desktop notifications. It's a **self-contained Electron app**: Electron bundles Chromium directly, so there's no external browser to install and no separate daemon to manage.
 
-![Loft Hub — Light](/screenshots/hub_light.png){style="max-width: 360px"}
-![Loft Hub — Dark](/screenshots/hub_dark.png){style="max-width: 360px"}
+![Loft Hub — Light](/screenshots/hub_light.webp){style="max-width: 360px"}
+![Loft Hub — Dark](/screenshots/hub_dark.webp){style="max-width: 360px"}
 
 ## The Problem
 
@@ -23,7 +23,7 @@ Loft is a self-contained Electron app with Chromium bundled in — full WebRTC a
 - **Close-to-tray** behaviour — the window hides, the app stays alive
 - Deep integration with **GNOME Shell** and **KDE Plasma**
 
-![Video calling in WhatsApp via Loft](/screenshots/video_call.png)
+![Video calling in WhatsApp via Loft](/screenshots/video_call.webp)
 
 ## Architecture
 

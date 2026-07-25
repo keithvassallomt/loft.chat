@@ -50,7 +50,7 @@ chmod +x Loft-*.AppImage
 
 That's it — Loft is one self-contained Electron app, so there's nothing else to set up: no browser extension, no messaging bridge to configure, no separate desktop entry to create by hand.
 
-![Loft Hub](/screenshots/hub_light.png){style="max-width: 360px"}
+![Loft Hub](/screenshots/hub_light.webp){style="max-width: 360px"}
 
 ## Launching a Service
 
@@ -64,13 +64,13 @@ loft --service whatsapp
 
 Loft holds a single-instance lock, so this doesn't start a second copy of the app — it routes the request to the already-running Loft instance, which opens or focuses that service within it.
 
-![The unified window in Loft](/screenshots/unified_window.png)
+![The unified window in Loft](/screenshots/unified_window.webp)
 
 ## Service Settings
 
 Click the gear icon on an installed service in the hub to access its settings:
 
-![Service Settings](/screenshots/service_settings.png)
+![Service Settings](/screenshots/service_settings.webp)
 
 - **Custom URL** — point Element or NextCloud Talk at a self-hosted instance instead of the public default
 - **Auto Open** — a three-way choice: **Disabled**, **On login**, or **On launching Loft**

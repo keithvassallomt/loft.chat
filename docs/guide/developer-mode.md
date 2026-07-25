@@ -12,7 +12,7 @@ With developer mode on, hold **Shift** and right-click anywhere inside a service
 
 A plain right-click, without Shift, still opens whichever context menu the web app itself provides, exactly as it does with developer mode off.
 
-![Developer menu](/screenshots/developer_mode.png)
+![Developer menu](/screenshots/developer_mode.webp)
 
 ::: tip
 Developer mode is for troubleshooting a service's page — inspecting failed network requests, checking console errors, or confirming a badge selector still matches the page's current DOM. It isn't needed for everyday use.

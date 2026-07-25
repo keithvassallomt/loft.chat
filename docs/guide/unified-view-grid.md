@@ -2,7 +2,7 @@
 
 Loft opens every running service inside **one window** by default, rather than a separate window per app. A rail of service icons runs down the left edge — click an icon to bring that service full-size into the window's content area.
 
-![Unified window](/screenshots/unified_window.png)
+![Unified window](/screenshots/unified_window.webp)
 
 ## The unified window
 
@@ -31,7 +31,7 @@ Move a service between the unified window, its own detached window, and the grid
 
 A pinned **Grid** entry sits at the top of the rail. Select it to tile several live services at once inside the window, instead of showing just one full-size.
 
-![Grid view](/screenshots/grid.png)
+![Grid view](/screenshots/grid.webp)
 
 - **Add** a service to the grid by dragging its rail icon in, or with the **＋** button in the titlebar. Drop it against a cell's edge to choose which half of that cell it takes.
 - **Resize** cells by dragging the gutter between them.

@@ -2,7 +2,7 @@
 
 Loft can run more than one account of the same service side by side — two WhatsApp numbers, a personal and a work Slack, two different NextCloud Talk servers — each with its own login, badges, and notifications.
 
-![Multiple accounts](/screenshots/multiple_accounts.png)
+![Multiple accounts](/screenshots/multiple_accounts.webp)
 
 ## Kinds vs. instances
 
