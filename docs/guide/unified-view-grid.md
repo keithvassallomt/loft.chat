@@ -25,7 +25,7 @@ A service can't be both detached and placed in the grid (below) at once — turn
 
 ## Moving a service without losing state
 
-Move a service between the unified window, its own detached window, and the grid as often as you like — its page stays **live** the whole time. Scroll position, a half-typed draft, even an ongoing voice or video call (including screen-share) all survive the move, because Loft re-parents the running page instead of reloading it.
+Move a service between the unified window, its own detached window, and the grid as often as you like — nothing about it reloads. Your place, drafts, and even an ongoing voice or video call (including screen-share) are all preserved across the move.
 
 ## Grid view
 

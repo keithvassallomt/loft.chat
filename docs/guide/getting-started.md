@@ -48,7 +48,7 @@ chmod +x Loft-*.AppImage
 2. The hub's gallery lists the available services: WhatsApp, Messenger, Slack, Telegram, NextCloud Talk, and Element (Matrix)
 3. Click **Add** on a service to install it
 
-That's it — Loft is one self-contained Electron app, so there's nothing else to set up: no browser extension, no messaging bridge to configure, no separate desktop entry to create by hand.
+That's it — Loft is a self-contained app, so there's nothing else to set up: no browser extension to install, and no separate desktop shortcut to create by hand.
 
 ![Loft Hub](/screenshots/hub_light.webp){style="max-width: 360px"}
 
@@ -62,7 +62,7 @@ You can also open (or focus) a service straight from the terminal:
 loft --service whatsapp
 ```
 
-Loft holds a single-instance lock, so this doesn't start a second copy of the app — it routes the request to the already-running Loft instance, which opens or focuses that service within it.
+If Loft is already running, this doesn't open a second copy — it just brings that service into view in the existing window.
 
 ![The unified window in Loft](/screenshots/unified_window.webp)
 

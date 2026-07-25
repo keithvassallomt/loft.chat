@@ -19,14 +19,10 @@ Loft shows a single combined **Loft** icon in your system tray (or GNOME panel) 
 
 Launching a service moves its row up among the running services; quitting one moves it back down to the configured-but-not-running services you can relaunch from the same menu — either way, everything you've added stays listed in this one menu.
 
-## Tray backends
+## Tray style
 
-Loft can render the icon two ways, controlled by `trayBackend` in [global configuration](/guide/global-config):
+Loft automatically picks the right tray style for your desktop — a native panel icon on GNOME, and a standard system-tray icon everywhere else. The menu is the same either way, so you don't need to think about which one you're using.
 
-| Value | Description |
-|-------|-------------|
-| `auto` | Detect automatically — `gnome-panel` on GNOME, `sni` everywhere else (default) |
-| `gnome-panel` | A native GNOME Shell panel button, driven by the Loft Shell Helper extension |
-| `sni` | A hand-rolled `StatusNotifierItem` tray icon (no native dependencies) — unread/DND state is composited onto the icon at runtime, and Loft retries with backoff if the tray host (`org.kde.StatusNotifierWatcher`) isn't up yet at login |
+If you'd like to change it — for example to use a standard tray icon on GNOME instead of the panel button — advanced users can override this in [global configuration](/guide/global-config).
 
-Both backends drive the same menu described above — the layout is identical either way. See [Desktop Environments](/guide/desktop-environments) for more on GNOME and KDE integration.
+See [Desktop Environments](/guide/desktop-environments) for more on GNOME and KDE integration.

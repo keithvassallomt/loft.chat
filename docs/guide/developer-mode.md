@@ -4,7 +4,7 @@ Developer mode gives you access to Chromium's own developer tools inside a servi
 
 ## Enabling it
 
-Turn on **Developer Mode** in the hub's Settings (the `debug` config key). It's off by default.
+Turn on **Developer Mode** in the hub's Settings. It's off by default.
 
 ## Using it
 
