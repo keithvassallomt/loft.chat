@@ -1,48 +1,54 @@
 # Window Behaviour
 
-Loft services run as chromeless Chrome windows with desktop-app-like behaviour.
+Every running service lives in a real Electron window — the unified Loft window by default, or its own detached window if you've turned that on (see [Unified View & Grid](/guide/unified-view-grid)). Above the service's page sits a titlebar Loft draws itself, not a browser chrome you're borrowing, so it behaves the same everywhere the page can appear: unified, detached, or as a cell in the grid.
 
-## Closing the Window
+## Closing a window
 
-Avoid clicking the browser's **X button** to close a Loft service window. Doing so will trigger Chrome's "Are you sure you want to leave this page?" warning, and if confirmed, the web app content will be fully unloaded — meaning it must reload from scratch the next time the window is shown.
+Click the titlebar's close (✕) and the window **hides to the tray** — it doesn't quit. The service keeps running in the background, so its badge count and notifications keep working while it's hidden. There's no separate minimise button: close *is* hide, and because there's no browser tab underneath, there's no confirmation prompt warning you the page is about to unload.
 
-Instead, use the **Loft Titlebar** to hide the window to the tray (see below). This keeps the web app loaded in the background so it can be restored instantly.
+To fully quit a service instead, use **Quit**:
 
-To fully quit a service, use the **Quit** option in the tray menu.
+- **Tray** — that service's submenu has its own Quit entry
+- **D-Bus** — `Quit()` on that service's object (see [D-Bus Interface](/guide/dbus))
 
-## Show / Hide
+Either one closes just that service's window; everything else keeps running.
 
-You can toggle a service window's visibility via:
+Quitting the whole app — **Quit Loft** in the tray, or `Quit()` on the root D-Bus object — closes every window and exits the process.
 
-- **Loft Titlebar** — hover near the top of the window to reveal it, then click the hide icon
-- **Tray icon** — left-click to toggle, or use the Show/Hide menu item
-- **D-Bus** — call `Toggle()`, `Show()`, or `Hide()` (see [D-Bus Interface](/guide/dbus))
-- **Notification click** — clicking a desktop notification shows the window and navigates to the conversation
+## The titlebar
 
-On GNOME, hidden Loft windows are removed from alt-tab, the Activities overview, and the dock — they only appear via their tray/panel icon or D-Bus.
+The titlebar is a **structural** part of every service window, always present above its page:
 
-## Loft Titlebar
+- the service's icon and name
+- a live unread count
+- zoom-out / zoom-in buttons (labelled with a plain "A", not `+`/`-`)
+- the close (✕) button
 
-Loft injects an optional in-page toolbar at the top of the Chrome window:
+It isn't a toggle and it doesn't auto-hide — there's nothing to hover for. (In the grid, each cell gets the same titlebar as its own header strip; see [Unified View & Grid](/guide/unified-view-grid).)
 
-- **Hide to Tray** button — immediately hides the window to the tray without unloading content
-- **Zoom In (+)** — increase page zoom by 10% (up to 300%)
-- **Zoom Out (−)** — decrease page zoom by 10% (down to 30%)
+## Show / Hide / Focus
 
-The titlebar auto-hides at the top edge and slides into view when you hover near the top of the window.
+Besides the titlebar's close button, a service window's visibility can be toggled from:
 
-### Toggle Titlebar
+- **Rail** — click a service's icon to bring it forward
+- **Tray** — left-click to toggle, or use a service's Show/Hide menu entry
+- **D-Bus** — `Toggle()`, `Show()`, or `Hide()` on that service's object (see [D-Bus Interface](/guide/dbus))
+- **Notification click** — shows the window and navigates to the relevant conversation
 
-- **Service settings** in Loft Manager — "Show Loft Titlebar" toggle
-- **D-Bus** — call `SetShowTitlebar(bool)` on the service interface
+How "show" and "hide" actually reach the window depends on your desktop:
 
-The zoom level and titlebar visibility are persisted per service.
+- **GNOME** — routed through the Shell helper's `FocusWindow`/`HideWindow`, which bypasses GNOME's focus-stealing prevention. Hidden windows are also removed from alt-tab, the Activities overview, and the dock — they only reappear via the panel/tray or D-Bus.
+- **KDE** — routed through KWin scripting.
+- **Other desktops** — Electron's own `window.show()` / `window.hide()`.
 
-## Window Persistence
+## Moving a service without losing state
 
-- **Window position and size** are saved automatically and restored on next launch
-- **Zoom level** is saved per service (range 30%–300%)
+A service isn't pinned to one window. Move it between the unified window, its own detached window, and the grid as often as you like — its page stays **live** the whole time, because Loft re-parents the running page instead of reloading it. Scroll position, a half-typed draft, even an ongoing voice or video call (including screen-share) all survive the move. See [Unified View & Grid](/guide/unified-view-grid) for how detaching and the grid work.
 
-## Singleton Enforcement
+## Window persistence
 
-Only one daemon instance can run per service. If you try to launch a second instance (e.g. clicking the desktop entry while the service is already running), the new process sends a `Show()` D-Bus call to the running instance and exits — bringing the existing window to the foreground instead.
+Window bounds and each service's zoom level (30%–300%, i.e. 0.3×–3.0×) are saved automatically and restored the next time that window appears.
+
+## Single instance
+
+The single-instance lock is for the **whole app**, not per service — only one Loft process ever runs. Launching a second one (e.g. `loft --service=slack` while Loft is already running) doesn't start a second copy: the new process hands its arguments to the running instance and exits, and the running instance brings the requested service to the foreground instead.
