@@ -46,7 +46,7 @@ The **Auto Open** setting, a three-way choice. Absent means disabled.
 |-------|-----------|
 | absent | Disabled — never opens on its own |
 | `"login"` | Runs in the background from login onward — Loft itself starts automatically |
-| `"launch"` | Loads only when you open Loft, not at login |
+| `"launch"` | **On launching Loft** — loads only when you open Loft, not at login |
 
 ```json
 "autoOpen": "login"

@@ -90,5 +90,6 @@ loft --service <name>               Open/focus a service (whatsapp, messenger, s
                                      telegram, element, talk)
 loft --service <name> --minimized   Start that service hidden in the tray (runs in the
                                      background; its window isn't shown)
-loft -v / --verbose                 Enable verbose logging
+loft -v / --verbose                 Accepted for compatibility; currently has no
+                                     effect (nothing reads it yet).
 ```
