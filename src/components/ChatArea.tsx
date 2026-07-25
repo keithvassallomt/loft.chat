@@ -32,7 +32,7 @@ const botReplies = [
   },
   {
     keywords: ['platform', 'distro', 'linux', 'ubuntu', 'fedora', 'arch', 'debian', 'flatpak', 'flathub', 'appimage', 'rpm', 'deb'],
-    response: "### Available on all Linux Distros 🐧\nLoft ships native RPM, DEB, and AppImage packages, plus a Flatpak. The Flatpak manifest is Flathub-clean — every service renders in-process inside Electron's own sandboxed views, so there's no external browser to launch and no privileged host access needed. It's distributed via FriendlyHub and GitHub Releases by choice, not because Flathub wouldn't take it!"
+    response: "### Available on all Linux Distros 🐧\nDebian-based distros: install the **.deb**. Red Hat–based distros: the **.rpm**. Everything else: **Flatpak** or **AppImage**."
   },
   {
     keywords: ['service', 'whatsapp', 'messenger', 'slack', 'telegram', 'element', 'nextcloud', 'talk', 'support'],

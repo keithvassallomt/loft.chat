@@ -10,7 +10,7 @@ Whichever service is showing has its own structural titlebar across the top of t
 
 - the service's name
 - a live unread count
-- zoom-out / zoom-in buttons (labelled with a plain "A", not `+`/`-`)
+- zoom-out / zoom-in buttons
 - a close (✕) button
 
 Click ✕ and the service hides to the tray — it keeps running in the background, so badges and notifications keep working. Click its rail icon again and it reappears exactly as you left it.
@@ -19,7 +19,7 @@ Drag rail icons up and down to reorder them; the order is remembered.
 
 ## Detaching a service
 
-Some services work better in a window of their own — on a second monitor, say, or side-by-side with the unified window. Turn on **Open in its own window** in that service's settings and it detaches into a top-level window with the same titlebar. The setting is remembered per service, so it stays detached across restarts until you switch it off again.
+Some services work better in a window of their own — on a second monitor, say, or side-by-side with the unified window. There are three ways to detach one: turn on **Open in its own window** in that service's settings, **right-click its icon in the rail** and choose the same, or just **drag its rail icon out of the window onto the desktop**. However you do it, the service becomes a top-level window with the same titlebar, and the choice is remembered per service, so it stays detached across restarts until you switch it off again.
 
 A service can't be both detached and placed in the grid (below) at once — turning one on turns the other off automatically.
 

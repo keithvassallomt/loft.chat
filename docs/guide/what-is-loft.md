@@ -9,8 +9,8 @@ Loft is a desktop integration layer for messaging web apps on Linux. It gives yo
 
 Messaging apps don't provide good native desktop apps on Linux. The common workarounds each have drawbacks:
 
-- **Third-party wrappers** (e.g. Ferdium): historically thought to lack voice/video calling. That turned out not to be a real limitation — calls, video, and screen-share can all work well; the wrappers that fail at this are usually just missing a small piece of handling for call pop-up windows, not hitting some fundamental barrier.
-- **PWAs from Chrome**: Full functionality works, but there's no tray icon and poor system integration.
+- **Third-party wrappers**: lack proper video-calling integration and have flaky tray-icon support.
+- **PWAs from Chrome**: full functionality, but poor system integration.
 
 ## How Loft Solves This
 
