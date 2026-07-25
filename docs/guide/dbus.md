@@ -1,13 +1,35 @@
 # D-Bus Interface
 
-Each Loft service daemon exposes a D-Bus interface on the session bus, allowing you to control services from scripts, keybindings, or other applications.
+Loft exposes a D-Bus interface on the session bus, letting you control it — and any account it has installed — from scripts, keybindings, or other applications.
 
-## Service Interface
+Loft is a single application with a single D-Bus identity: everything is exported under one bus name, **`chat.loft.Loft`**, with a **root object** for whole-app actions and **one object per installed account** for per-service control.
+
+## Root Object
+
+The root object handles actions that apply to the whole app, not any one service.
 
 | | |
 |---|---|
-| **Bus name** | `chat.loft.<Service>` (e.g. `chat.loft.WhatsApp`, `chat.loft.Messenger`) |
-| **Object path** | `/chat/loft/<Service>` (e.g. `/chat/loft/WhatsApp`) |
+| **Bus name** | `chat.loft.Loft` |
+| **Object path** | `/chat/loft/Loft` |
+| **Interface** | `chat.loft.Loft` |
+
+### Methods
+
+| Method | Signature | Description |
+|--------|-----------|-------------|
+| `Quit()` | `→ ()` | Quit the whole app — every service window closes |
+| `ShowHub()` | `→ ()` | Open and focus the hub window |
+| `SetGlobalDnd(b)` | `(b) → ()` | Toggle global Do Not Disturb (persists to config) |
+
+## Per-Service Objects
+
+Each installed account — each **instance**, in the terms of [Multiple Accounts](/guide/multiple-accounts) — exports its own object under the same bus name.
+
+| | |
+|---|---|
+| **Bus name** | `chat.loft.Loft` (same for every account) |
+| **Object path** | `/chat/loft/<Segment>` (e.g. `/chat/loft/WhatsApp`) |
 | **Interface** | `chat.loft.Service` |
 
 ### Methods
@@ -15,24 +37,30 @@ Each Loft service daemon exposes a D-Bus interface on the session bus, allowing 
 | Method | Signature | Description |
 |--------|-----------|-------------|
 | `Show()` | `→ ()` | Show and focus the service window |
-| `Hide()` | `→ ()` | Hide the window (minimise to tray) |
+| `Hide()` | `→ ()` | Hide the window (close-to-tray) |
 | `Toggle()` | `→ ()` | Toggle show/hide |
-| `Quit()` | `→ ()` | Shut down daemon and Chrome process |
+| `Quit()` | `→ ()` | Close this service's window — not the whole app |
 | `GetStatus()` | `→ (bub)` | Returns `(visible, badge_count, dnd_enabled)` |
-| `SetDnd(b)` | `(b) → ()` | Set Do Not Disturb state (persists to config) |
-| `SetShowTitlebar(b)` | `(b) → ()` | Toggle titlebar visibility (persists to config) |
+| `SetDnd(b)` | `(b) → ()` | Set per-service Do Not Disturb (persists to config) |
 | `SetBadgesEnabled(b)` | `(b) → ()` | Enable/disable badge count display (persists to config) |
 
-## Service Names
+::: info Object path segments are stable across renames
+The segment in an account's object path is derived from its kind's **default** display name plus the instance number — never from whatever you've renamed the account to in the hub. Renaming an account changes what you see in the rail and titlebar, but a script or keybinding targeting `/chat/loft/WhatsApp` keeps working exactly as before. See [Multiple Accounts](/guide/multiple-accounts#d-bus-and-renaming).
+:::
 
-| Service | Bus Name | Object Path |
-|---------|----------|-------------|
-| WhatsApp | `chat.loft.WhatsApp` | `/chat/loft/WhatsApp` |
-| Messenger | `chat.loft.Messenger` | `/chat/loft/Messenger` |
-| Slack | `chat.loft.Slack` | `/chat/loft/Slack` |
-| Telegram | `chat.loft.Telegram` | `/chat/loft/Telegram` |
-| NextCloud Talk | `chat.loft.NextCloudTalk` | `/chat/loft/NextCloudTalk` |
-| Element | `chat.loft.Element` | `/chat/loft/Element` |
+## Object Path Segments
+
+| Service | Object Path |
+|---------|--------------|
+| WhatsApp | `/chat/loft/WhatsApp` |
+| WhatsApp (2nd account) | `/chat/loft/WhatsApp2` |
+| Messenger | `/chat/loft/Messenger` |
+| Slack | `/chat/loft/Slack` |
+| Telegram | `/chat/loft/Telegram` |
+| Element | `/chat/loft/Element` |
+| NextCloud Talk | `/chat/loft/NextCloudTalk` |
+
+A third and later account follow the same pattern (`WhatsApp3`, `WhatsApp4`, ...). The bus name (`--dest`) is always `chat.loft.Loft` — only the object path changes between accounts.
 
 ## Examples
 
@@ -40,7 +68,7 @@ Each Loft service daemon exposes a D-Bus interface on the session bus, allowing 
 
 ```sh
 gdbus call --session \
-  --dest chat.loft.WhatsApp \
+  --dest chat.loft.Loft \
   --object-path /chat/loft/WhatsApp \
   --method chat.loft.Service.Show
 ```
@@ -49,7 +77,7 @@ gdbus call --session \
 
 ```sh
 gdbus call --session \
-  --dest chat.loft.Messenger \
+  --dest chat.loft.Loft \
   --object-path /chat/loft/Messenger \
   --method chat.loft.Service.Toggle
 ```
@@ -58,18 +86,18 @@ gdbus call --session \
 
 ```sh
 gdbus call --session \
-  --dest chat.loft.Slack \
+  --dest chat.loft.Loft \
   --object-path /chat/loft/Slack \
   --method chat.loft.Service.GetStatus
 # Returns: (true, uint32 3, false)
 # meaning: visible=true, badge_count=3, dnd=false
 ```
 
-### Enable Do Not Disturb
+### Enable Per-Service Do Not Disturb
 
 ```sh
 gdbus call --session \
-  --dest chat.loft.Telegram \
+  --dest chat.loft.Loft \
   --object-path /chat/loft/Telegram \
   --method chat.loft.Service.SetDnd true
 ```
@@ -78,36 +106,60 @@ gdbus call --session \
 
 ```sh
 gdbus call --session \
-  --dest chat.loft.WhatsApp \
+  --dest chat.loft.Loft \
   --object-path /chat/loft/WhatsApp \
   --method chat.loft.Service.Quit
+```
+
+### Whole-App Actions
+
+```sh
+# Open the hub
+gdbus call --session \
+  --dest chat.loft.Loft \
+  --object-path /chat/loft/Loft \
+  --method chat.loft.Loft.ShowHub
+
+# Toggle global Do Not Disturb on
+gdbus call --session \
+  --dest chat.loft.Loft \
+  --object-path /chat/loft/Loft \
+  --method chat.loft.Loft.SetGlobalDnd true
+
+# Quit Loft entirely
+gdbus call --session \
+  --dest chat.loft.Loft \
+  --object-path /chat/loft/Loft \
+  --method chat.loft.Loft.Quit
 ```
 
 ## Use Cases
 
 ### Custom Keybindings
 
-Bind `Toggle()` to a keyboard shortcut in your desktop environment to quickly show/hide a service. For example, in GNOME Settings, add a custom shortcut:
+Bind `Toggle()` to a keyboard shortcut in your desktop environment to quickly show/hide a service. The `--dest` is always `chat.loft.Loft` — only the object path picks which account. For example, in GNOME Settings, add a custom shortcut:
 
-- **Command**: `gdbus call --session --dest chat.loft.WhatsApp --object-path /chat/loft/WhatsApp --method chat.loft.Service.Toggle`
+- **Command**: `gdbus call --session --dest chat.loft.Loft --object-path /chat/loft/WhatsApp --method chat.loft.Service.Toggle`
 - **Shortcut**: `Super+W`
 
 ### Scripting
 
-Check if any service has unread messages:
+Check if any account has unread messages by iterating object paths under the one bus name:
 
 ```bash
 #!/bin/bash
-for service in WhatsApp Messenger Slack Telegram NextCloudTalk Element; do
+for segment in WhatsApp Messenger Slack Telegram Element NextCloudTalk; do
   status=$(gdbus call --session \
-    --dest "chat.loft.$service" \
-    --object-path "/chat/loft/$service" \
+    --dest chat.loft.Loft \
+    --object-path "/chat/loft/$segment" \
     --method chat.loft.Service.GetStatus 2>/dev/null)
   if [ $? -eq 0 ]; then
-    echo "$service: $status"
+    echo "$segment: $status"
   fi
 done
 ```
+
+If you run more than one account of a kind, add its segment (`WhatsApp2`, `WhatsApp3`, ...) to the list.
 
 ### Polybar / Waybar Integration
 
@@ -117,7 +169,7 @@ Use `GetStatus()` to display badge counts in your bar:
 #!/bin/bash
 # For Waybar custom module
 status=$(gdbus call --session \
-  --dest chat.loft.WhatsApp \
+  --dest chat.loft.Loft \
   --object-path /chat/loft/WhatsApp \
   --method chat.loft.Service.GetStatus 2>/dev/null)
 
