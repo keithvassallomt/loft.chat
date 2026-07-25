@@ -70,7 +70,7 @@ Loft holds a single-instance lock, so this doesn't start a second copy of the ap
 
 Click the gear icon on an installed service in the hub to access its settings:
 
-![Service Settings](/screenshots/service_settings.png){style="max-width: 300px"}
+![Service Settings](/screenshots/service_settings.png)
 
 - **Custom URL** — point Element or NextCloud Talk at a self-hosted instance instead of the public default
 - **Auto Open** — a three-way choice: **Disabled**, **On login**, or **On launching Loft**
