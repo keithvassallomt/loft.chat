@@ -36,7 +36,7 @@ Loft currently supports the following services:`,
       { name: 'NextCloud Talk', src: '/services/talk.svg' },
       { name: 'Element (Matrix)', src: '/services/element.svg' },
     ],
-    footer: `> Unlike electron wrappers, Loft uses a real **Google Chrome** instance to ensure voice and video calling work flawlessly, paired with a Rust-based system daemon to provide native desktop integration like system tray icons and notifications!`,
+    footer: `> Loft is a single **self-contained Electron app** that bundles Chromium directly — no separate browser to install — so you get a real browser tab's full functionality (voice, video, screen-share all work flawlessly) *plus* native desktop integration: a combined tray icon, unread badge counts, native notifications, and close-to-tray!`,
     isUser: false,
   },
   {
@@ -45,14 +45,14 @@ Loft currently supports the following services:`,
     time: loadTime,
     content: "Here is a quick look at the interface:",
     carousel: [
-      { src: '/screenshots/main_light.png', darkSrc: '/screenshots/main_dark.png', caption: 'Loft allows you to install services and configure settings' },
-      { src: '/screenshots/service_settings.png', caption: 'Service-specific settings configuration' },
-      { src: '/screenshots/whatsapp_light.png', caption: 'Running WhatsApp smoothly in an isolated profile' },
-      { src: '/screenshots/video_call.png', caption: 'Native voice and video calling support via Chrome' },
-      { src: '/screenshots/gnome_unified.png', caption: 'Unified system tray integration on GNOME' },
-      { src: '/screenshots/gnome_individual.png', caption: 'Individual service tray icons on GNOME' },
-      { src: '/screenshots/kde_unified.png', caption: 'Unified system tray integration on KDE Plasma' },
-      { src: '/screenshots/kde_individual.png', caption: 'Individual service tray icons on KDE Plasma' }
+      { src: '/screenshots/hub_light.png', darkSrc: '/screenshots/hub_dark.png', caption: 'The hub: install services and manage settings in one place' },
+      { src: '/screenshots/unified_window.png', caption: 'Every service lives in one unified window with a service rail' },
+      { src: '/screenshots/grid.png', caption: 'Grid view tiles several services at once, side by side' },
+      { src: '/screenshots/multiple_accounts.png', caption: 'Add multiple accounts of the same service' },
+      { src: '/screenshots/service_settings.png', caption: 'Per-service settings, including Auto Open on login or launch' },
+      { src: '/screenshots/video_call.png', caption: 'Native voice and video calling, working entirely in-process' },
+      { src: '/screenshots/tray_menu.png', caption: 'One combined tray icon for every service on GNOME' },
+      { src: '/screenshots/tray_menu_kde.png', caption: 'One combined tray icon for every service on KDE Plasma' }
     ],
     isUser: false,
   },
@@ -72,11 +72,16 @@ Loft currently supports the following services:`,
     content: `### Fully Featured & Native.
 We've built Loft to feel entirely like it belongs on your Linux desktop:
 
-- **Voice and video calling**: works out of the box because Loft uses real Chrome.
-- **System tray icons**: each service gets its own tray icon with unread badge count (or you can use *combined* mode).
+- **Unified window**: every service lives in one window with a service rail down the side — no window clutter.
+- **Grid view**: tile several services at once and see them all side by side.
+- **Multiple accounts**: add more than one account of the same service.
+- **One combined tray icon**: a single tray icon for everything, with a live unread badge count.
 - **Desktop notifications**: native Linux styling with sender avatars.
-- **Do Not Disturb**: per-service DND toggle directly from the tray menu.
-- **Separate profiles**: each service runs in it's own insulated Chrome profile so logins *never* mix!`,
+- **Do Not Disturb**: per-service DND, on top of system-wide DND.
+- **Auto Open**: launch a service on login, on launching Loft, or leave it disabled — your call.
+- **Developer mode**: for the curious and the tinkerers.
+- **Voice, video and screen-share**: all work out of the box, entirely in-process.
+- **Isolated sessions**: each service keeps its own session, so logins *never* mix!`,
     isUser: false,
   },
 
@@ -99,9 +104,7 @@ Loft is available on almost every Linux distribution natively!
 > - **RPM** (Fedora, RHEL)
 > - **DEB** (Ubuntu, Debian)
 > - **AppImage** (Universal)
-> - **Flatpak** (via FriendlyHub)
-
-*(You just need to make sure Google Chrome is installed on your system since Loft uses it natively).*`,
+> - **Flatpak** (via FriendlyHub)`,
     isUser: false,
   },
 
@@ -118,7 +121,7 @@ Loft is available on almost every Linux distribution natively!
     author: 'Loft Bot',
     time: loadTime,
     content: `### Open Source & Secure 🛡️
-Loft is \`100% open-source\` (GPL-3.0-or-later) and does not track you. Everything is handled locally by the Rust daemon and Chrome extension, communicating solely via native messaging!`,
+Loft is \`100% open-source\` (GPL-3.0-or-later) and does not track you. Everything is handled locally by the app itself, with each service kept in its own isolated session.`,
     isUser: false,
   }
 ];
