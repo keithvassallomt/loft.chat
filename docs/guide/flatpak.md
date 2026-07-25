@@ -20,7 +20,7 @@ Because the manifest doesn't need a sandbox escape, Loft is technically viable f
 
 ## Autostart under Flatpak
 
-Login autostart (see [Auto Open & Autostart](/guide/autostart)) is written by the [XDG Background portal](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Background.html) rather than by Loft writing the file directly — the sandbox doesn't allow direct access to `~/.config/autostart/`, so the manifest only needs read-only (`:ro`) access there. Outside Flatpak, Loft writes the entry itself. Either way, behaviour is the same: set a service's Auto Open to **On login** and Loft handles the rest.
+Login autostart (see [Auto Open & Autostart](/guide/autostart)) is written by the [XDG Background portal](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Background.html) rather than by Loft writing the file directly, and read back with a simple existence check. Outside Flatpak, Loft writes the entry itself. Either way, behaviour is the same: set a service's Auto Open to **On login** and Loft handles the rest.
 
 ## File Locations
 
