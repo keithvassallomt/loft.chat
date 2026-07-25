@@ -18,47 +18,57 @@ interface ChatMessage {
 }
 
 const botReplies = [
-  { 
-    keywords: ['gnome', 'focus', 'shell', 'extension'], 
-    response: "### Yes, it supports GNOME natively!\nLoft integrates seamlessly with GNOME desktop, bypassing the default focus-stealing prevention via a custom Shell extension (`chat.loft.ShellHelper`). It hides minimized windows from alt-tab, overview, and dock, and uses `meta_window.activate()` internally to reliably bring chats to the foreground!" 
+  {
+    keywords: ['gnome', 'focus', 'shell', 'extension'],
+    response: "### Yes, it supports GNOME natively!\nLoft integrates with GNOME via a Shell helper (installed on request straight from extensions.gnome.org, UUID `loft-shell-helper@loft.chat`) that bypasses the default focus-stealing prevention using `meta_window.activate()`, hides minimized windows from alt-tab/overview/dock, and drives a combined panel menu listing every running service!"
   },
-  { 
-    keywords: ['kde', 'plasma', 'kwin'], 
-    response: "### KDE is fully supported!\nYou'll get native KDE Plasma panel icons via SNI. The daemon uses KWin scripting over D-Bus (`org.kde.kwin.Scripting`) to intelligently jump windows to the front when you click their tray items!" 
+  {
+    keywords: ['kde', 'plasma', 'kwin'],
+    response: "### KDE is fully supported!\nOn KDE Plasma you get a native SNI tray icon, and window focus/hide is driven by KWin scripting over D-Bus (`org.kde.kwin.Scripting`) — clicking a tray entry reliably jumps that service's window to the front!"
   },
-  { 
-    keywords: ['source', 'github', 'repo', 'open source', 'license'], 
-    response: "### `100% Open Source`\nLoft is entirely open-source (GPL-3.0-or-later)! The codebase is partitioned into a sleek Rust libadwaita Manager GUI, a headless Rust system daemon (`zbus`, `ksni`), and a Chrome Javascript extension (Manifest V3)." 
+  {
+    keywords: ['source', 'github', 'repo', 'open source', 'license'],
+    response: "### `100% Open Source`\nLoft is entirely open-source (GPL-3.0-or-later)! It's TypeScript top to bottom — main process, sandboxed preloads, and renderer — with a Svelte 5 (runes) + Vite hub as the manager UI, and hand-rolled D-Bus integration via `dbus-next` (no native/C dependencies)."
   },
-  { 
-    keywords: ['platform', 'distro', 'linux', 'ubuntu', 'fedora', 'arch', 'debian', 'flatpak', 'flathub', 'appimage', 'rpm', 'deb'], 
-    response: "### Available on all Linux Distros 🐧\nLoft provides native packages for RPM, DEB, and AppImage. It's also fully sandboxed on Flatpak via FriendlyHub (it is hosted there instead of Flathub since Loft spawns Chrome natively via `flatpak-spawn --host` to run proprietary codecs)!" 
+  {
+    keywords: ['platform', 'distro', 'linux', 'ubuntu', 'fedora', 'arch', 'debian', 'flatpak', 'flathub', 'appimage', 'rpm', 'deb'],
+    response: "### Available on all Linux Distros 🐧\nLoft ships native RPM, DEB, and AppImage packages, plus a Flatpak. The Flatpak manifest is Flathub-clean — every service renders in-process inside Electron's own sandboxed views, so there's no external browser to launch and no privileged host access needed. It's distributed via FriendlyHub and GitHub Releases by choice, not because Flathub wouldn't take it!"
   },
-  { 
-    keywords: ['service', 'whatsapp', 'messenger', 'slack', 'telegram', 'support'], 
-    response: "### Supported Services\nCurrently, Loft supports WhatsApp, Facebook Messenger, Slack, and Telegram! Each service gets its own sandboxed Chrome profile (`~/.local/share/loft/profiles/`) and D-Bus IPC endpoint (`chat.loft.<Service>`)." 
+  {
+    keywords: ['service', 'whatsapp', 'messenger', 'slack', 'telegram', 'element', 'nextcloud', 'talk', 'support'],
+    response: "### Supported Services\nLoft supports six services: WhatsApp, Facebook Messenger, Slack, Telegram, Element (Matrix), and NextCloud Talk (self-hosted). Each account is isolated in its own Electron session partition — and you can add multiple accounts of the same service side by side!"
   },
-  { 
-    keywords: ['architecture', 'electron', 'under the hood', 'chrome', 'rust', 'webrtc', 'video', 'call', 'how it works'], 
-    response: "### Not an Electron Wrapper ⚡\nLoft uses your system's real Google Chrome instance (`--app=` UI) to ensure 100% flawless WebRTC voice and video calling support! A lightweight Rust daemon (`zbus`, `ksni`) manages native D-Bus integration and tray icons, while a Chrome extension syncs badging and DOM updates to the daemon natively!" 
+  {
+    keywords: ['architecture', 'electron', 'under the hood', 'chrome', 'rust', 'webrtc', 'video', 'call', 'how it works'],
+    response: "### Not an Electron Wrapper — Just Electron ⚡\nLoft is a single self-contained Electron 43 app that bundles Chromium directly, so voice, video, and screen-share calls all run in-process — no external browser, no separate daemon. Sandboxed preloads take over badge scraping and notification interception, and the tray + D-Bus integration is hand-rolled with `dbus-next`!"
   },
-  { 
-    keywords: ['dnd', 'do not disturb', 'notifications', 'badge'], 
-    response: "### Do Not Disturb & Notifications\nThe Chrome extension intercepts the native web `Notification` constructor and parses the DOM to extract badge counts. It channels everything via Native Messaging to the Rust daemon, letting you toggle **Do Not Disturb** globally or per-app directly from the system tray menu!" 
+  {
+    keywords: ['dnd', 'do not disturb', 'notifications', 'badge'],
+    response: "### Do Not Disturb & Notifications\nSandboxed preloads wrap the web `Notification` API directly and scrape unread badge counts straight from the page — no browser extension or messaging layer involved. A single combined tray icon lets you toggle **Do Not Disturb** globally or per-service, right from the menu!"
   },
   {
     keywords: ['zoom', 'titlebar', 'minimize', 'close'],
-    response: "### Seamless Desktop Integration\nLoft handles window states smartly! Clicking the window's close 'X' button hides it to the tray without killing the daemon (`Close-to-tray`). You also get a custom titlebar with built-in zoom controls (0.3x to 3.0x), completely independent for each app profile!"
+    response: "### Seamless Desktop Integration\nEvery service window has a structural titlebar with built-in zoom controls (0.3x to 3.0x), independent per service. Clicking the close ✕ button hides the window to the tray (`close-to-tray`) — the service keeps running in the background, badges and all!"
+  },
+  {
+    keywords: ['grid', 'tile', 'tiles', 'layout', 'split'],
+    response: "### Grid View 🔲\nPin the **Grid** entry at the top of the rail to tile several live services at once inside the same window — drag a service in, resize by dragging the gutters, and move a cell with its header handle. The arrangement is a binary split tree that's saved automatically, so it's exactly how you left it next time!"
+  },
+  {
+    keywords: ['accounts', 'account', 'multi-account'],
+    response: "### Multiple Accounts\nNeed two Slack workspaces or two WhatsApp numbers? Loft supports multiple accounts per service — the first keeps the plain service name, and each extra one gets its own icon, session partition, and D-Bus object, so they stay completely independent!"
   }
 ];
 
 // Alphabetical autocomplete commands array
 const slashCommands = [
+  { cmd: '/accounts', desc: 'Can I add multiple accounts of one service?' },
   { cmd: '/architecture', desc: 'How does it work under the hood?' },
   { cmd: '/distro', desc: 'Is it available for my Linux distro?' },
   { cmd: '/dnd', desc: 'Does it support Do Not Disturb?' },
   { cmd: '/features', desc: 'Show basic features overview' },
   { cmd: '/gnome', desc: 'How well does it integrate with GNOME?' },
+  { cmd: '/grid', desc: 'Can it tile several services at once?' },
   { cmd: '/kde', desc: 'Is it supported on KDE Plasma?' },
   { cmd: '/services', desc: 'Which chat apps are available?' },
   { cmd: '/source', desc: 'Is the system open-source?' },
@@ -70,6 +80,8 @@ const predefinedPills = [
   "What platforms are supported?",
   "Where's the source code?",
   "Which chat services work?",
+  "Can I run multiple accounts?",
+  "What's the Grid view?",
 ];
 
 interface ChatAreaProps {
@@ -164,7 +176,7 @@ export function ChatArea({ onOpenMobileMenu, onToggleRightPanel, activeSection }
     } else if (lower.includes('/download')) {
       responseText = botReplies.find(r => r.keywords.includes('platform'))!.response;
     } else if (lower.includes('/features')) {
-      responseText = "### Native Features\nLoft features native desktop notifications, system tray integration, deep OS theming (light/dark adaptive), WebRTC calling natively via Chrome, and secure Flatpak FriendlyHub isolation!";
+      responseText = "### Native Features\nLoft packs a unified window with a live **Grid** view, multiple accounts per service, a single combined tray icon, native notifications with avatars, global + per-service **Do Not Disturb**, and in-process voice/video/screen-share calling — all inside one self-contained Electron app!";
     }
 
     const delay = Math.min(3000, Math.max(800, responseText.length * 15));
