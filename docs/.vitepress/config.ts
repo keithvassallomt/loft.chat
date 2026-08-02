@@ -25,6 +25,7 @@ export default defineConfig({
         text: 'Features',
         items: [
           { text: 'Unified View & Grid', link: '/guide/unified-view-grid' },
+          { text: 'Pinned Conversations', link: '/guide/pinned-conversations' },
           { text: 'Multiple Accounts', link: '/guide/multiple-accounts' },
           { text: 'Supported Services', link: '/guide/services' },
           { text: 'Tray Icon', link: '/guide/tray-icons' },
