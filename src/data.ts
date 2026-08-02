@@ -79,9 +79,10 @@ We've built Loft to feel entirely like it belongs on your Linux desktop:
 - **Desktop notifications**: native Linux styling with sender avatars.
 - **Do Not Disturb**: per-service DND, on top of system-wide DND.
 - **Auto Open**: launch a service on login, on launching Loft, or leave it disabled — your call.
-- **Developer mode**: for the curious and the tinkerers.
 - **Voice, video and screen-share**: all work out of the box, entirely in-process.
-- **Isolated sessions**: each service keeps its own session, so logins *never* mix!`,
+- **Isolated sessions**: each service keeps its own session, so logins *never* mix!
+- **Bubbles**: pin the chats, groups and channels you keep coming back to for easy access.
+- **Developer mode**: for the curious and the tinkerers.`,
     isUser: false,
   },
 
