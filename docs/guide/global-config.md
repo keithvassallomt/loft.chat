@@ -38,7 +38,7 @@ See [Tray Icons](/guide/tray-icons) for what the menu itself looks like.
 
 ### `globalDnd`
 
-Global Do Not Disturb — mutes notifications for every service at once, regardless of each service's own DND setting. This is the toggle at the top of the tray menu. Default: `false`.
+Global Do Not Disturb. It silences notifications and incoming calls for every service at once, regardless of each service's own DND setting. This is the toggle at the top of the tray menu. Default: `false`.
 
 ```json
 "globalDnd": true

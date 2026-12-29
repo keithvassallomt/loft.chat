@@ -105,7 +105,7 @@ Click the gear icon on an installed service in the hub to access its settings:
 - **Custom URL** — point Element or NextCloud Talk at a self-hosted instance instead of the public default
 - **Auto Open** — a three-way choice: **Disabled**, **On login**, or **On launching Loft**
 - **Show Badges** — display the unread message count on the tray icon
-- **Do Not Disturb** — suppress desktop notifications for this service (badge counts keep updating)
+- **Do Not Disturb**: silence this service's notifications and incoming calls (badge counts keep updating)
 - **Remove** — uninstall the service, with an option to also delete its login data
 
 ## Uninstalling a Service

@@ -31,10 +31,10 @@ Loft shows a single combined **Loft** icon rather than one per service — see [
 
 ### Notifications Not Appearing
 
-**Symptom**: Messages arrive but no desktop notification is shown.
+**Symptom**: Messages or calls arrive but no desktop notification is shown.
 
 **Check**:
-1. Is **Do Not Disturb** active — system-wide, global, or for this service? See [Notifications & Badges](/guide/notifications#do-not-disturb) — Loft also stays quiet for a service that's already focused and visible on screen.
+1. Is **Do Not Disturb** active: system-wide, global, or for this service? See [Notifications & Badges](/guide/notifications#do-not-disturb). Loft also shows no notification for a service that's already focused and visible on screen.
 2. Is your desktop's own notification system on, and is a notification daemon/service running?
 3. Run Loft from a terminal (see above) and check for errors around the time a notification should have appeared.
 

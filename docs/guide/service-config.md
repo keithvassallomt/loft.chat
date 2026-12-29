@@ -66,7 +66,7 @@ There's no separate "start Loft at login" toggle — autostart is derived from t
 
 ### `dnd`
 
-Per-service Do Not Disturb — suppresses notifications for this account only, independent of `globalDnd`. Badge counts keep updating either way. Default: `false`.
+Per-service Do Not Disturb. It silences notifications and incoming calls for this account only, independent of `globalDnd`. Badge counts keep updating either way. Default: `false`.
 
 ```json
 "dnd": true

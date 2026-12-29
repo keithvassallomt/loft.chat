@@ -16,8 +16,8 @@ The menu lists every configured service, and has the same items on every system.
 ![Loft tray menu on KDE](/screenshots/tray_menu_kde.webp){style="max-width: 340px"}
 
 - **Show Window**, which brings up the Loft window
-- A **Do Not Disturb** toggle, for muting notifications globally
-- One row per running service, with a **•** after its name when it has unread messages. Each has:
+- A **Do Not Disturb** toggle, for muting messages and calls from every service
+- One row per running service, with a **•** after its name when it has unread messages and isn't muted. Each has:
   - **Show / Hide** — toggle that service's window
   - **Do Not Disturb** — mute just this service
   - **Quit** — close that service's window (the account stays configured; it just isn't running)
@@ -26,6 +26,8 @@ The menu lists every configured service, and has the same items on every system.
 - **Quit Loft** — closes every window and exits Loft entirely
 
 Launching a service moves its row up among the running services; quitting one moves it back down to the configured-but-not-running services you can relaunch from the same menu — either way, everything you've added stays listed in this one menu.
+
+The icon's unread mark leaves out services that are on Do Not Disturb. Its Do Not Disturb mark shows when the toggle at the top of the menu is on, or when every running service is muted. See [Do Not Disturb](/guide/notifications#do-not-disturb) for what it silences.
 
 ## Linux: tray style
 

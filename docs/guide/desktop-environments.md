@@ -41,7 +41,7 @@ On other desktop environments (XFCE, Cinnamon, MATE, etc.):
 
 - **Menu bar and Dock**: Loft's icon stays in the menu bar, and it's in the Dock while a window is open. See [Tray Icons](/guide/tray-icons#macos-menu-bar-and-dock).
 - **Notifications**: macOS asks whether Loft may send them once you have added a service. To change this later, go to **System Settings → Notifications → Loft**.
-- **Focus**: while a Focus is on, Loft keeps your services quiet and macOS decides which notifications to show. To let Loft through, add it to the allowed apps of that Focus.
+- **Focus**: while a Focus is on, Loft keeps your services quiet, ringtones included, and macOS decides which notifications to show. To let Loft through, add it to the allowed apps of that Focus.
 - **Calls**: macOS asks before Loft uses your microphone or camera. If you said no, turn Loft on in **System Settings → Privacy & Security**, under **Microphone** or **Camera**. To share your screen, you pick what to share in macOS's own picker.
 - **Start at login**: Loft adds itself when you set a service's [Auto Open](/guide/autostart) to **On login**. You can also see it in **System Settings → General → Login Items & Extensions**. If you turn it off there, choose **Disabled** and then **On login** again in Loft to bring it back.
 
@@ -58,6 +58,6 @@ Loft also has the usual menus at the top of the screen, with these shortcuts:
 
 - **Tray and taskbar**: Loft's icon is next to the clock, and a right click on Loft in the taskbar lists your services. See [Tray Icons](/guide/tray-icons#windows-taskbar-corner).
 - **Hidden windows**: a window you close to the tray also leaves the taskbar and Alt+Tab until you bring it back.
-- **Do Not Disturb**: Loft follows the Windows setting, so turning it on there silences Loft too.
+- **Do Not Disturb**: Loft follows the Windows setting, so turning it on there silences Loft too, incoming calls included.
 - **Screen sharing**: Loft shows its own picker, where you choose a screen or a window.
 - **Start at login**: this follows each service's [Auto Open](/guide/autostart) setting. If Loft says it isn't allowed to start at login, turn it on in **Settings → Apps → Startup**.
