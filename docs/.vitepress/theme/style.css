@@ -1,0 +1,72 @@
+/* The Open sky colours of the main site (src/index.css). Change them in both places. */
+:root {
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f1f9fd;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f1f9fd;
+  --vp-c-text-1: #12303f;
+  --vp-c-text-2: #38566a;
+  --vp-c-text-3: #4d6a7b;
+  --vp-c-border: #b3cfde;
+  --vp-c-divider: #d3e6f0;
+  --vp-c-gutter: #d3e6f0;
+  --vp-c-default-soft: rgba(56, 86, 106, 0.1);
+
+  --vp-c-brand-1: #0b6796;
+  --vp-c-brand-2: #084d71;
+  --vp-c-brand-3: #0b6796;
+  --vp-c-brand-soft: rgba(11, 103, 150, 0.12);
+  --vp-custom-block-tip-code-bg: rgba(255, 255, 255, 0.6);
+
+  /* Copper marks what you can press */
+  --vp-button-brand-bg: #b85a1b;
+  --vp-button-brand-hover-bg: #97430f;
+  --vp-button-brand-active-bg: #97430f;
+  --vp-button-alt-bg: #ffffff;
+  --vp-button-alt-hover-bg: #e2f2fb;
+  --vp-button-alt-active-bg: #e2f2fb;
+
+  --loft-sky-top: #a5d8f3;
+  --loft-sky-middle: #d5eefb;
+}
+
+.dark {
+  --vp-c-bg: #12293a;
+  --vp-c-bg-alt: #0d202e;
+  --vp-c-bg-elv: #1a3649;
+  --vp-c-bg-soft: #1a3649;
+  --vp-c-text-1: #e9f4fa;
+  --vp-c-text-2: #bcd4e1;
+  --vp-c-text-3: #9dbaca;
+  --vp-c-border: #35596e;
+  --vp-c-divider: #25485d;
+  --vp-c-gutter: #25485d;
+  --vp-c-default-soft: rgba(157, 186, 202, 0.14);
+
+  --vp-c-brand-1: #7cc8ef;
+  --vp-c-brand-2: #a8dbf5;
+  --vp-c-brand-3: #0b6796;
+  --vp-c-brand-soft: rgba(124, 200, 239, 0.14);
+  --vp-custom-block-tip-code-bg: rgba(0, 0, 0, 0.2);
+
+  --vp-button-alt-bg: #21455c;
+  --vp-button-alt-hover-bg: #2a546f;
+  --vp-button-alt-active-bg: #2a546f;
+
+  --loft-sky-top: #0b2131;
+  --loft-sky-middle: #143549;
+}
+
+/* The home page starts in the sky */
+.VPContent.is-home {
+  background: linear-gradient(180deg, var(--loft-sky-top), var(--loft-sky-middle) 400px, var(--vp-c-bg) 760px);
+}
+
+/* A colour each, as in the main site's sidebar */
+.VPFeatures .item .VPFeature .icon {
+  background-color: #0b6796;
+  color: #ffffff;
+}
+.VPFeatures .item:nth-child(2) .VPFeature .icon { background-color: #b85a1b; }
+.VPFeatures .item:nth-child(3) .VPFeature .icon { background-color: #2b7a58; }
+.VPFeatures .item:nth-child(4) .VPFeature .icon { background-color: #7a4a9e; }
