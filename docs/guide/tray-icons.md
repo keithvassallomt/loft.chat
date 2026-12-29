@@ -1,15 +1,22 @@
 # Tray Icons
 
-Loft shows a single combined **Loft** icon in your system tray (or GNOME panel) — one icon, however many services you run. It carries an overlay for unread count and Do Not Disturb state across all of them, and its menu is where you show, hide, mute, and quit any service without opening the hub.
+Loft shows a single combined **Loft** icon, however many services you run. It sits in the system tray or GNOME panel on Linux, in the menu bar on macOS, and next to the clock on Windows. It carries an overlay for unread count and Do Not Disturb state across all of them, and its menu is where you show, hide, mute, and quit any service without opening the hub.
 
 ## The Loft menu
 
-**Left-click** the icon to open a menu listing every configured service:
+The menu lists every configured service, and has the same items on every system. How you open it differs:
+
+| System | Open the menu | Open the Loft window |
+|--------|---------------|----------------------|
+| Linux | Left-click the icon | **Show Window** in the menu |
+| macOS | Click the icon | **Show Window** in the menu, or click Loft in the Dock |
+| Windows | Right-click the icon | Left-click the icon |
 
 ![Loft tray menu on GNOME](/screenshots/tray_menu.webp){style="max-width: 340px"}
 ![Loft tray menu on KDE](/screenshots/tray_menu_kde.webp){style="max-width: 340px"}
 
-- A **Do Not Disturb** toggle at the top, for muting notifications globally
+- **Show Window**, which brings up the Loft window
+- A **Do Not Disturb** toggle, for muting notifications globally
 - One row per service, each with:
   - **Show / Hide** — toggle that service's window
   - **Do Not Disturb** — mute just this service
@@ -19,10 +26,30 @@ Loft shows a single combined **Loft** icon in your system tray (or GNOME panel) 
 
 Launching a service moves its row up among the running services; quitting one moves it back down to the configured-but-not-running services you can relaunch from the same menu — either way, everything you've added stays listed in this one menu.
 
-## Tray style
+## Linux: tray style
 
-Loft automatically picks the right tray style for your desktop — a native panel icon on GNOME, and a standard system-tray icon everywhere else. The menu is the same either way, so you don't need to think about which one you're using.
+Loft automatically picks the right tray style for your desktop: a native panel icon on GNOME, and a standard system-tray icon everywhere else. The menu is the same either way, so you don't need to think about which one you're using.
 
 If you'd like to change it — for example to use a standard tray icon on GNOME instead of the panel button — advanced users can override this in [global configuration](/guide/global-config).
 
-See [Desktop Environments](/guide/desktop-environments) for more on GNOME and KDE integration.
+## macOS: menu bar and Dock
+
+<!-- Screenshot to come: /screenshots/tray_menu_macos.webp (see SHOTLIST.md) -->
+
+The menu bar icon is always there while Loft runs. It takes the menu bar's own colour, so its marks differ by shape: a **dot** means unread messages, and a **dash** means Do Not Disturb is on.
+
+**If the icon is missing**, macOS may be hiding it. On macOS 26 and later, open **System Settings → Menu Bar** and turn Loft on under **Allow in the Menu Bar**.
+
+Loft is in the **Dock** only while one of its windows is open, minimized ones included. There, its icon shows how many messages are unread, and a right click lists your services.
+
+## Windows: taskbar corner
+
+<!-- Screenshot to come: /screenshots/tray_menu_windows.webp (see SHOTLIST.md) -->
+
+The icon sits next to the clock. A **red dot** means unread messages, and a **grey dash** means Do Not Disturb is on.
+
+**If you can't see the icon**, Windows has put it behind the **^** arrow. To keep it in view, drag it from there onto the taskbar, or open **Settings → Personalization → Taskbar → Other system tray icons** and turn Loft on.
+
+Right-click Loft in the **taskbar** or the **Start menu** for a list of your services. It works even while Loft isn't running.
+
+See [Desktop Environment Integration](/guide/desktop-environments) for more on how Loft fits in with each system.

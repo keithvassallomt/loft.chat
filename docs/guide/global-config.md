@@ -1,6 +1,16 @@
 # Global Settings
 
-Global configuration lives in a single JSON file at `~/.config/loft/config.json`, created automatically the first time Loft runs. The same file also holds per-service settings, under a `services` map — see [Per-Service Settings](/guide/service-config) for those.
+Global configuration lives in a single JSON file, `config.json`, created automatically the first time Loft runs. The same file also holds per-service settings, under a `services` map: see [Per-Service Settings](/guide/service-config) for those.
+
+## Where the file is
+
+| System | Settings file |
+|--------|---------------|
+| Linux (Flatpak included) | `~/.config/loft/config.json` |
+| macOS | `~/Library/Application Support/loft/config.json` |
+| Windows | `%APPDATA%\loft\config.json` |
+
+On macOS, the `Library` folder is hidden. In Finder, choose **Go → Go to Folder…** and paste the path. On Windows, paste the path into the address bar of File Explorer.
 
 Most of what's below can also be changed from the hub's Settings page or the tray menu; the file is there for hand-editing, scripting, and backups.
 
@@ -12,7 +22,7 @@ Most of what's below can also be changed from the hub's Settings page or the tra
 
 ### `trayBackend`
 
-Controls how the tray icon is rendered. Default: `"auto"`.
+**Linux only.** Controls how the tray icon is rendered. Default: `"auto"`.
 
 | Value | Description |
 |-------|-------------|
@@ -72,7 +82,7 @@ An internal schema version Loft uses to gate one-time migrations between release
 
 ## Appearance
 
-Loft follows your desktop's light/dark theme automatically. There's no appearance or theme key to set.
+Loft follows your system's light/dark theme automatically. There's no appearance or theme key to set.
 
 ## Example
 

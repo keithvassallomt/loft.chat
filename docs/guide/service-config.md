@@ -1,8 +1,16 @@
 # Per-Service Settings
 
-Each installed account's settings live inside the same `~/.config/loft/config.json`, under `services.<id>` — one object per account. `<id>` is the account's instance id: the bare kind id for a first account (`whatsapp`), `<kind>-2` for a second, and so on. See [Global Settings](/guide/global-config) for the top-level keys, and [Multiple Accounts](/guide/multiple-accounts) for how instance ids work.
+Each installed account's settings live inside the same `config.json` as the global settings, under `services.<id>`, with one object per account. `<id>` is the account's instance id: the bare kind id for a first account (`whatsapp`), `<kind>-2` for a second, and so on. See [Global Settings](/guide/global-config) for the top-level keys, and [Multiple Accounts](/guide/multiple-accounts) for how instance ids work.
 
-These settings can also be changed from that account's settings in the hub, or at runtime over [D-Bus](/guide/dbus).
+These settings can also be changed from that account's settings in the hub or, on Linux, at runtime over [D-Bus](/guide/dbus).
+
+## Where the file is
+
+| System | Settings file |
+|--------|---------------|
+| Linux (Flatpak included) | `~/.config/loft/config.json` |
+| macOS | `~/Library/Application Support/loft/config.json` |
+| Windows | `%APPDATA%\loft\config.json` |
 
 ## Options
 
@@ -82,7 +90,7 @@ Reopens this account in its own top-level window instead of the unified Loft win
 
 ### `launcher`
 
-Writes a `.desktop` launcher for this account under `~/.local/share/applications/`, so it shows up in your app grid/menu on its own. Opt-in — absent or `false` means no launcher.
+**Linux only.** Writes a `.desktop` launcher for this account under `~/.local/share/applications/`, so it shows up in your app grid/menu on its own. Opt-in: absent or `false` means no launcher. On Windows, a right click on Loft in the taskbar lists your services instead, and on macOS a right click on Loft in the Dock does.
 
 ```json
 "launcher": true
@@ -110,7 +118,7 @@ This account's own window bounds and zoom (`x`, `y`, `width`, `height`, `zoom`),
 }
 ```
 
-## Changing Settings at Runtime
+## Changing Settings at Runtime (Linux)
 
 Running services pick up config changes over D-Bus, without a restart. Every account exports its own object under the single `chat.loft.Loft` bus name:
 

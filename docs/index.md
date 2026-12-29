@@ -2,8 +2,8 @@
 layout: home
 hero:
   name: Loft
-  text: Messaging apps, at home on Linux
-  tagline: Full desktop integration for WhatsApp, Messenger, Slack, Telegram, NextCloud Talk, and Element — with voice and video calling that actually works.
+  text: Messaging apps, at home on your desktop
+  tagline: Full desktop integration for WhatsApp, Messenger, Slack, Telegram, NextCloud Talk, and Element on Linux, macOS and Windows, with voice and video calling that actually works.
   image:
     src: /loft.svg
     alt: Loft

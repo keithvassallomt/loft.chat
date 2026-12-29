@@ -1,6 +1,10 @@
-# D-Bus Interface
+# D-Bus Interface (Linux)
 
-Loft exposes a D-Bus interface on the session bus, letting you control it — and any account it has installed — from scripts, keybindings, or other applications.
+On Linux, Loft exposes a D-Bus interface on the session bus, letting you control it, and any account it has installed, from scripts, keybindings, or other applications.
+
+::: tip On macOS or Windows?
+Neither has D-Bus. See [macOS and Windows](#macos-and-windows) for what you can use there.
+:::
 
 Loft is a single application with a single D-Bus identity: everything is exported under one bus name, **`chat.loft.Loft`**, with a **root object** for whole-app actions and **one object per installed account** for per-service control.
 
@@ -182,3 +186,40 @@ if [ $? -eq 0 ]; then
   fi
 fi
 ```
+
+## macOS and Windows
+
+There is no equivalent of the `chat.loft.Service` calls above: scripts can't hide a service, read its unread count or switch its Do Not Disturb. There are two other ways in.
+
+### Opening a service
+
+Starting Loft again with `--service` shows that service in the Loft that is already running, so you can use it in a shortcut or a script:
+
+::: code-group
+```sh [macOS]
+open -n -b chat.loft.Loft --args --service=slack
+```
+```powershell [Windows]
+loft.exe --service=slack
+```
+:::
+
+### Connected Apps
+
+With Connected Apps, a program can find a chat by name and write or send a message in it. It is off until you turn on **Let other apps send messages** in Loft's settings, and each program has to be paired once with a code that Loft shows you.
+
+On Linux this is the `chat.loft.Messaging` interface on the root object. On macOS and Windows, programs connect to Loft directly and exchange lines of JSON:
+
+| System | Where to connect |
+|--------|------------------|
+| macOS | The Unix socket `~/Library/Application Support/loft/connected-apps.sock` |
+| Windows | The named pipe `\\.\pipe\chat.loft.Loft-NAME`, where `NAME` is your Windows user name |
+
+A request and its answer look like this:
+
+```json
+{"id": 1, "method": "Status", "params": {}}
+{"id": 1, "result": {"version": 1, "enabled": true}}
+```
+
+The methods are `Status`, `Pair`, `ListAccounts`, `Find`, `Compose` and `Send`. The [Connected Apps reference](https://github.com/keithvassallomt/loft/blob/main/docs/connected-apps.md) describes each of them, the errors, and what a program has to check before it sends anything.

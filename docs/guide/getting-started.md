@@ -2,7 +2,11 @@
 
 ## Installation
 
-### Flatpak
+Loft runs on [Linux](#linux), [macOS](#macos) and [Windows](#windows). Everything except the FriendlyHub version is on the [releases page](https://github.com/keithvassallomt/loft/releases).
+
+### Linux
+
+#### Flatpak
 
 Loft is available on [FriendlyHub](https://friendlyhub.org):
 
@@ -17,7 +21,7 @@ flatpak install chat.loft.Loft
   </picture>
 </a>
 
-### RPM (Fedora, openSUSE)
+#### RPM (Fedora, openSUSE)
 
 Download the `.rpm` package from the [releases page](https://github.com/keithvassallomt/loft/releases) and install:
 
@@ -25,15 +29,15 @@ Download the `.rpm` package from the [releases page](https://github.com/keithvas
 sudo dnf install loft-*.rpm
 ```
 
-### DEB (Ubuntu, Debian)
+#### DEB (Ubuntu, Debian)
 
 Download the `.deb` package and install:
 
 ```sh
-sudo dpkg -i loft-*.deb
+sudo dpkg -i loft_*.deb
 ```
 
-### AppImage
+#### AppImage
 
 Download the AppImage, make it executable, and run:
 
@@ -42,9 +46,27 @@ chmod +x Loft-*.AppImage
 ./Loft-*.AppImage
 ```
 
+### macOS
+
+Loft needs macOS 15 or later, on a Mac with Apple silicon.
+
+1. Download the `.dmg` file from the [releases page](https://github.com/keithvassallomt/loft/releases) and open it
+2. Drag **Loft** into your **Applications** folder
+3. Open Loft from Applications
+
+macOS asks before Loft can send notifications, see whether a Focus is on, or use your microphone and camera. You can change your answers later: see [macOS](/guide/desktop-environments#macos).
+
+### Windows
+
+Loft needs Windows 11.
+
+1. Download the `.exe` installer from the [releases page](https://github.com/keithvassallomt/loft/releases)
+2. Run it and follow the steps
+3. Open Loft from the Start menu
+
 ## Installing a Service
 
-1. Launch Loft from your application menu (or run `loft` in a terminal) — this opens the **hub**, Loft's manager window
+1. Open Loft from your application menu on Linux, from Applications on macOS, or from the Start menu on Windows. This opens the **hub**, Loft's manager window
 2. The hub's gallery lists the available services: WhatsApp, Messenger, Slack, Telegram, NextCloud Talk, and Element (Matrix)
 3. Click **Add** on a service to install it
 
@@ -58,9 +80,17 @@ Once installed, a service shows up in the hub with an **Open** button, and switc
 
 You can also open (or focus) a service straight from the terminal:
 
-```sh
-loft --service whatsapp
+::: code-group
+```sh [Linux]
+loft --service=whatsapp
 ```
+```sh [macOS]
+open -n -b chat.loft.Loft --args --service=whatsapp
+```
+```powershell [Windows]
+loft.exe --service=whatsapp
+```
+:::
 
 If Loft is already running, this doesn't open a second copy — it just brings that service into view in the existing window.
 
@@ -84,11 +114,13 @@ Open the service's settings in the hub and click **Remove**. You'll be asked whe
 
 ## Command-Line Options
 
+These are the same on every system. On macOS, put them after `open -n -b chat.loft.Loft --args`, and on Windows, use `loft.exe`.
+
 ```
 loft                                Launch the hub
-loft --service <name>               Open/focus a service (whatsapp, messenger, slack,
+loft --service=<name>               Open/focus a service (whatsapp, messenger, slack,
                                      telegram, element, talk)
-loft --service <name> --minimized   Start that service hidden in the tray (runs in the
+loft --service=<name> --minimized   Start that service hidden in the tray (runs in the
                                      background; its window isn't shown)
 loft -v / --verbose                 Accepted for compatibility; currently has no
                                      effect (nothing reads it yet).

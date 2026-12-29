@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'Loft',
-  description: 'Desktop integration for messaging apps on Linux',
+  description: 'Desktop integration for messaging apps on Linux, macOS and Windows',
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg' }],
   ],
@@ -45,7 +45,7 @@ export default defineConfig({
       {
         text: 'Advanced',
         items: [
-          { text: 'D-Bus Interface', link: '/guide/dbus' },
+          { text: 'D-Bus Interface (Linux)', link: '/guide/dbus' },
           { text: 'Flatpak', link: '/guide/flatpak' },
           { text: 'Developer Mode', link: '/guide/developer-mode' },
           { text: 'Troubleshooting', link: '/guide/troubleshooting' },
