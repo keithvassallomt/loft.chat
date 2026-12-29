@@ -4,7 +4,7 @@ export const navigationItems = [
   { id: 'intro', icon: Info, label: 'What is Loft?', excerpt: 'Loft is a free, open-source Linux desktop app...' },
   { id: 'features', icon: LayoutGrid, label: 'Features', excerpt: 'We\'ve built Loft to feel entirely like it belongs...' },
   { id: 'download', icon: Download, label: 'Download', excerpt: 'Loft is available on almost every Linux distribution natively!' },
-  { id: 'privacy', icon: Shield, label: 'Privacy Policy', excerpt: 'Loft is 100% open-source and does not track you.' },
+  { id: 'privacy', icon: Shield, label: 'Privacy Policy', excerpt: 'Loft is 100% open-source and does not track you.', external: '/privacy.html' },
   { id: 'docs', icon: Book, label: 'Docs', excerpt: 'User documentation', external: 'https://docs.loft.chat' },
 ];
 
@@ -122,7 +122,9 @@ Loft is available on almost every Linux distribution natively!
     author: 'Loft Bot',
     time: loadTime,
     content: `### Open Source & Secure 🛡️
-Loft is \`100% open-source\` (GPL-3.0-or-later) and does not track you. Everything is handled locally by the app itself, with each service kept in its own isolated session.`,
+Loft is \`100% open-source\` (GPL-3.0-or-later) and does not track you. Everything is handled locally by the app itself, with each service kept in its own isolated session.
+
+The full story is in the [privacy policy](/privacy.html).`,
     isUser: false,
   }
 ];
