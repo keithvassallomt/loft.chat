@@ -11,7 +11,16 @@ interface ReleaseData {
   tag_name: string;
   published_at: string;
   html_url: string;
+  assets: { name: string; browser_download_url: string }[];
 }
+
+// Matched against the files GitHub lists for the release, so a change to their names can't break the links.
+const downloads = [
+  { extension: '.AppImage', label: 'AppImage', icon: SiAppimage },
+  { extension: '.rpm', label: 'RPM Package', icon: SiRedhat },
+  { extension: '.deb', label: 'DEB Package', icon: SiDebian },
+  { extension: '.flatpak', label: 'Flatpak', icon: SiFlatpak },
+];
 
 export function RightPanel({ isOpen, onClose }: RightPanelProps) {
   const [release, setRelease] = useState<ReleaseData | null>(null);
@@ -32,6 +41,11 @@ export function RightPanel({ isOpen, onClose }: RightPanelProps) {
         setLoading(false);
       });
   }, []);
+
+  const available = downloads.flatMap(({ extension, label, icon }) => {
+    const asset = release?.assets.find(({ name }) => name.endsWith(extension));
+    return asset ? [{ label, icon, url: asset.browser_download_url }] : [];
+  });
 
   return (
     <div className={`right-panel ${isOpen ? 'open' : ''}`}>
@@ -84,26 +98,11 @@ export function RightPanel({ isOpen, onClose }: RightPanelProps) {
         <div className="info-block">
           <h4><Zap size={16} /> Quick Downloads</h4>
           <div className="download-buttons">
-            {release ? (() => {
-              const ver = release.tag_name.replace(/^v/, '');
-              const base = `https://github.com/keithvassallomt/loft/releases/download/${release.tag_name}`;
-              return (
-                <>
-                  <a href={`${base}/Loft-${ver}-x86_64.AppImage`} className="dl-btn">
-                    <SiAppimage size={16} /> AppImage
-                  </a>
-                  <a href={`${base}/loft-${ver}-1.x86_64.rpm`} className="dl-btn">
-                    <SiRedhat size={16} /> RPM Package
-                  </a>
-                  <a href={`${base}/loft_${ver}-1_amd64.deb`} className="dl-btn">
-                    <SiDebian size={16} /> DEB Package
-                  </a>
-                  <a href={`${base}/Loft-${ver}.flatpak`} className="dl-btn">
-                    <SiFlatpak size={16} /> Flatpak
-                  </a>
-                </>
-              );
-            })() : (
+            {available.length > 0 ? available.map(({ label, icon: Icon, url }) => (
+              <a key={label} href={url} className="dl-btn">
+                <Icon size={16} /> {label}
+              </a>
+            )) : (
               <a href="https://github.com/keithvassallomt/loft/releases/latest" className="dl-btn" target="_blank" rel="noreferrer">
                 <Download size={16} /> View Releases
               </a>
