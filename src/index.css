@@ -890,7 +890,11 @@ a.dl-btn:hover, .dl-group:first-child a.dl-btn:hover {
 .carousel-slide {
   min-width: 100%;
   flex: 0 0 100%;
+  /* The picture keeps 16:10, with room below it for one line of caption. Without the
+     room, the caption would hide the Windows taskbar in tray_menu_windows. */
+  box-sizing: content-box;
   aspect-ratio: 16 / 10;
+  padding-bottom: calc(16px + 0.85rem * 1.5);
   display: flex;
   align-items: center;
   justify-content: center;

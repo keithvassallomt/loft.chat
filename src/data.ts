@@ -52,7 +52,9 @@ Loft currently supports the following services:`,
       { src: '/screenshots/service_settings.webp', caption: 'Per-service settings, including Auto Open on login or launch' },
       { src: '/screenshots/video_call.webp', caption: 'Native voice and video calling, working entirely in-process' },
       { src: '/screenshots/tray_menu.webp', caption: 'One combined tray icon for every service on GNOME' },
-      { src: '/screenshots/tray_menu_kde.webp', caption: 'One combined tray icon for every service on KDE Plasma' }
+      { src: '/screenshots/tray_menu_kde.webp', caption: 'One combined tray icon for every service on KDE Plasma' },
+      { src: '/screenshots/tray_menu_macos.webp', caption: 'The same menu in the macOS menu bar' },
+      { src: '/screenshots/tray_menu_windows.webp', caption: 'The same menu on Windows 11' }
     ],
     isUser: false,
   },

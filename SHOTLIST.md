@@ -36,14 +36,14 @@ filename, so keep the names below unchanged.
 | `video_call.webp` | Voice/video call in progress inside Loft | what-is-loft, data.ts |
 | `notification.webp` | Desktop notification with sender avatar | (spare — not yet referenced) |
 
-## Still to shoot (Loft 2.0.0)
+## Added for Loft 2.0.0
 
-Each has a comment in `docs/guide/tray-icons.md` where it goes. Add them to the carousel in `src/data.ts` too.
-
-| File | What it shows |
-|---|---|
-| `tray_menu_macos.webp` | The menu bar icon with its menu open on macOS |
-| `tray_menu_windows.webp` | The icon next to the clock with its menu open on Windows 11 |
+| File | What it shows | Referenced by |
+|---|---|---|
+| `tray_menu_macos.webp` | The menu open from the menu bar on macOS | tray-icons, data.ts |
+| `tray_menu_windows.webp` | The menu open next to the clock on Windows 11, with one submenu showing | tray-icons, data.ts |
+| `tray_icon_macos.webp` | The menu bar icon with its unread dot (docs only) | tray-icons |
+| `tray_icon_windows.webp` | The icon next to the clock with its red unread dot (docs only) | tray-icons |
 
 The pre-rewrite screenshots (`main_light`, `main_dark`, `whatsapp_light`, `gnome_individual`,
 `gnome_unified`, `kde_individual`, `kde_unified`) were removed once every page pointed at the set

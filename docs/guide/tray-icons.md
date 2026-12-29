@@ -17,10 +17,11 @@ The menu lists every configured service, and has the same items on every system.
 
 - **Show Window**, which brings up the Loft window
 - A **Do Not Disturb** toggle, for muting notifications globally
-- One row per service, each with:
+- One row per running service, with a **•** after its name when it has unread messages. Each has:
   - **Show / Hide** — toggle that service's window
   - **Do Not Disturb** — mute just this service
   - **Quit** — close that service's window (the account stays configured; it just isn't running)
+- One row per service that isn't running. Click it to start that service
 - **Settings** — opens the hub
 - **Quit Loft** — closes every window and exits Loft entirely
 
@@ -34,9 +35,11 @@ If you'd like to change it — for example to use a standard tray icon on GNOME 
 
 ## macOS: menu bar and Dock
 
-<!-- Screenshot to come: /screenshots/tray_menu_macos.webp (see SHOTLIST.md) -->
+![Loft menu open from the macOS menu bar](/screenshots/tray_menu_macos.webp){style="max-width: 340px"}
 
-The menu bar icon is always there while Loft runs. It takes the menu bar's own colour, so its marks differ by shape: a **dot** means unread messages, and a **dash** means Do Not Disturb is on.
+The menu bar icon is always there while Loft runs. It takes the menu bar's own colour, so its marks differ by shape: a **dot** means unread messages, and a **dash** means Do Not Disturb is on. Here, Loft is on the left, with unread messages:
+
+![Loft in the macOS menu bar with the unread dot](/screenshots/tray_icon_macos.webp){style="max-width: 280px"}
 
 **If the icon is missing**, macOS may be hiding it. On macOS 26 and later, open **System Settings → Menu Bar** and turn Loft on under **Allow in the Menu Bar**.
 
@@ -44,9 +47,11 @@ Loft is in the **Dock** only while one of its windows is open, minimized ones in
 
 ## Windows: taskbar corner
 
-<!-- Screenshot to come: /screenshots/tray_menu_windows.webp (see SHOTLIST.md) -->
+![Loft menu open on Windows 11, with the WhatsApp submenu showing](/screenshots/tray_menu_windows.webp){style="max-width: 380px"}
 
-The icon sits next to the clock. A **red dot** means unread messages, and a **grey dash** means Do Not Disturb is on.
+The icon sits next to the clock. A **red dot** means unread messages, and a **grey dash** means Do Not Disturb is on. Here, Loft is next to the **^** arrow, with unread messages:
+
+![Loft next to the clock on Windows 11 with the red unread dot](/screenshots/tray_icon_windows.webp){style="max-width: 250px"}
 
 **If you can't see the icon**, Windows has put it behind the **^** arrow. To keep it in view, drag it from there onto the taskbar, or open **Settings → Personalization → Taskbar → Other system tray icons** and turn Loft on.
 
