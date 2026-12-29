@@ -4,6 +4,9 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  build: {
+    rolldownOptions: { input: ['index.html', 'privacy.html'] },
+  },
   plugins: [
     react(),
     VitePWA({
@@ -12,9 +15,9 @@ export default defineConfig({
       manifest: {
         name: 'Loft.chat',
         short_name: 'Loft',
-        description: 'Native Linux integrations for messaging apps',
-        theme_color: '#5865F2',
-        background_color: '#f4f5f7',
+        description: 'Desktop integration for messaging apps',
+        theme_color: '#0b6796',
+        background_color: '#c4e5f7',
         icons: [
           {
             src: '/loft.svg',

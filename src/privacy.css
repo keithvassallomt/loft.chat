@@ -1,0 +1,47 @@
+/* The privacy policy: a page of its own in the site's colours, without the chat around it. */
+.policy-page {
+  overflow: auto;
+}
+
+.policy {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  overflow-wrap: break-word;
+}
+
+.policy-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 40px;
+}
+
+.policy h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.policy h2 {
+  font-size: 1.25rem;
+  margin: 36px 0 12px;
+}
+
+.policy p, .policy li {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.policy ul {
+  padding-left: 22px;
+}
+
+.policy .policy-date {
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}

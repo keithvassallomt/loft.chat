@@ -1,11 +1,11 @@
 import { Book, Download, Shield, LayoutGrid, Info } from 'lucide-react';
 
 export const navigationItems = [
-  { id: 'intro', icon: Info, label: 'What is Loft?', excerpt: 'Loft is a free, open-source Linux desktop app...' },
+  { id: 'intro', icon: Info, label: 'What is Loft?', excerpt: 'Loft is a free, open-source desktop app...' },
   { id: 'features', icon: LayoutGrid, label: 'Features', excerpt: 'We\'ve built Loft to feel entirely like it belongs...' },
-  { id: 'download', icon: Download, label: 'Download', excerpt: 'Loft is available on almost every Linux distribution natively!' },
-  { id: 'privacy', icon: Shield, label: 'Privacy Policy', excerpt: 'Loft is 100% open-source and does not track you.' },
-  { id: 'docs', icon: Book, label: 'Docs', excerpt: 'User documentation', external: 'https://docs.loft.chat' },
+  { id: 'download', icon: Download, label: 'Download', excerpt: 'Loft is available for Linux, macOS and Windows.' },
+  { id: 'privacy', icon: Shield, label: 'Privacy Policy', excerpt: 'Loft is 100% open-source and does not track you.', href: '/privacy.html' },
+  { id: 'docs', icon: Book, label: 'Docs', excerpt: 'User documentation', href: 'https://docs.loft.chat' },
 ];
 
 const now = new Date();
@@ -25,7 +25,7 @@ export const messages = [
     author: 'Loft Bot',
     time: loadTime,
     content: `### Welcome to Loft! 🚀
-Loft is a free, open-source Linux desktop app that turns web-based messaging services into **proper desktop applications** with full functionality!
+Loft is a free, open-source desktop app for Linux, macOS and Windows that turns web-based messaging services into **proper desktop applications** with full functionality!
 
 Loft currently supports the following services:`,
     serviceIcons: [
@@ -70,13 +70,13 @@ Loft currently supports the following services:`,
     author: 'Loft Bot',
     time: loadTime,
     content: `### Fully Featured & Native.
-We've built Loft to feel entirely like it belongs on your Linux desktop:
+We've built Loft to feel entirely like it belongs on your desktop, whether that's Linux, macOS or Windows:
 
 - **Unified window**: every service lives in one window with a service rail down the side — no window clutter.
 - **Grid view**: tile several services at once and see them all side by side.
 - **Multiple accounts**: add more than one account of the same service.
 - **One combined tray icon**: a single tray icon for everything, with a live unread badge count.
-- **Desktop notifications**: native Linux styling with sender avatars.
+- **Desktop notifications**: native styling for Linux, macOS and Windows, with sender avatars.
 - **Do Not Disturb**: per-service DND, on top of system-wide DND.
 - **Auto Open**: launch a service on login, on launching Loft, or leave it disabled — your call.
 - **Voice, video and screen-share**: all work out of the box, entirely in-process.
@@ -98,14 +98,20 @@ We've built Loft to feel entirely like it belongs on your Linux desktop:
     id: 'download-bot',
     author: 'Loft Bot',
     time: loadTime,
-    content: `### Available Everywhere 🐧
-Loft is available on almost every Linux distribution natively! 
+    content: `### Available Everywhere 🐧🍎🪟
+Loft is available for Linux, macOS and Windows!
 
-> **Supported Formats:**
+> **Linux:**
 > - **RPM** (Fedora, RHEL)
 > - **DEB** (Ubuntu, Debian)
 > - **AppImage** (Universal)
-> - **Flatpak** (via FriendlyHub)`,
+> - **Flatpak** (via FriendlyHub)
+>
+> **macOS:**
+> - **DMG** (macOS 15 or later, Apple silicon)
+>
+> **Windows:**
+> - **EXE** installer (Windows 11)`,
     isUser: false,
   },
 
@@ -122,7 +128,9 @@ Loft is available on almost every Linux distribution natively!
     author: 'Loft Bot',
     time: loadTime,
     content: `### Open Source & Secure 🛡️
-Loft is \`100% open-source\` (GPL-3.0-or-later) and does not track you. Everything is handled locally by the app itself, with each service kept in its own isolated session.`,
+Loft is \`100% open-source\` (GPL-3.0-or-later) and does not track you. Everything is handled locally by the app itself, with each service kept in its own isolated session.
+
+The full story is in the [privacy policy](/privacy.html).`,
     isUser: false,
   }
 ];

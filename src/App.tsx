@@ -19,11 +19,7 @@ function App() {
     }
   }, [theme]);
 
-  const handleNavigate = (id: string, external?: string) => {
-    if (external) {
-      window.location.href = external;
-      return;
-    }
+  const handleNavigate = (id: string) => {
     setActiveSection(id);
     setMobileMenuOpen(false);
   };

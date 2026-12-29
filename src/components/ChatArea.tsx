@@ -31,8 +31,8 @@ const botReplies = [
     response: "### `100% Open Source`\nLoft is entirely open-source (GPL-3.0-or-later)! It's TypeScript top to bottom — main process, sandboxed preloads, and renderer — with a Svelte 5 (runes) + Vite hub as the manager UI, and hand-rolled D-Bus integration via `dbus-next` (no native/C dependencies)."
   },
   {
-    keywords: ['platform', 'distro', 'linux', 'ubuntu', 'fedora', 'arch', 'debian', 'flatpak', 'flathub', 'appimage', 'rpm', 'deb'],
-    response: "### Available on all Linux Distros 🐧\nDebian-based distros: install the **.deb**. Red Hat–based distros: the **.rpm**. Everything else: **Flatpak** or **AppImage**."
+    keywords: ['platform', 'distro', 'linux', 'ubuntu', 'fedora', 'arch', 'debian', 'flatpak', 'flathub', 'appimage', 'rpm', 'deb', 'macos', 'macbook', 'apple', 'dmg', 'windows', 'microsoft'],
+    response: "### Linux, macOS and Windows 🐧🍎🪟\n- **Linux**: the **.deb** for Debian-based distros, the **.rpm** for Red Hat-based ones, and **Flatpak** or **AppImage** for everything else.\n- **macOS**: a **.dmg** for macOS 15 or later on Apple silicon.\n- **Windows**: an **.exe** installer for Windows 11."
   },
   {
     keywords: ['service', 'whatsapp', 'messenger', 'slack', 'telegram', 'element', 'nextcloud', 'talk', 'support'],
@@ -70,6 +70,7 @@ const slashCommands = [
   { cmd: '/gnome', desc: 'How well does it integrate with GNOME?' },
   { cmd: '/grid', desc: 'Can it tile several services at once?' },
   { cmd: '/kde', desc: 'Is it supported on KDE Plasma?' },
+  { cmd: '/platforms', desc: 'Does it run on Linux, macOS and Windows?' },
   { cmd: '/services', desc: 'Which chat apps are available?' },
   { cmd: '/source', desc: 'Is the system open-source?' },
   { cmd: '/zoom', desc: 'Window controls & zooming' }

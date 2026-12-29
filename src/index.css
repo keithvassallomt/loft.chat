@@ -7,61 +7,61 @@
   --transition-speed: 0.2s;
 }
 
-/* Light Theme (Default fallback) */
-:root, .light {
-  --bg-app: #f4f5f7;
-  --bg-sidebar: #ebedef;
-  --bg-sidebar-hover: #dfe1e5;
-  --bg-chat: #ffffff;
-  --bg-message-bot: #f8f9fa;
-  --bg-message-user: #e3efee; /* A subtle primary tint */
-  --text-primary: #1e1f22;
-  --text-secondary: #5c5e66;
-  --text-muted: #80848e;
-  --accent-color: #5865F2; /* Blurple-esque */
-  --accent-hover: #4752c4;
-  --border-color: #e3e5e8;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --scrollbar-thumb: #cccccc;
-  --scrollbar-track: transparent;
+/*
+ * Open sky: the logo's birdhouse outdoors. Sky blue leads, and copper marks what you can press.
+ * Each colour has its light and its dark value. The theme follows the system unless the visitor
+ * picks one, which puts .light or .dark on <html>.
+ */
+:root {
+  color-scheme: light dark;
+  --bg-app: light-dark(#c4e5f7, #0a1a26);
+  --bg-sidebar: light-dark(#ffffff, #12293a);
+  --bg-sidebar-hover: light-dark(#e2f2fb, #1f4056);
+  --bg-chat: light-dark(#ffffff, #12293a);
+  --bg-message-bot: light-dark(#ffffff, #1a3649);
+  --bg-tint: light-dark(#e2f2fb, #21455c);
+  --bg-field: light-dark(#f1f9fd, #0d202e);
+  --text-primary: light-dark(#12303f, #e9f4fa);
+  --text-secondary: light-dark(#38566a, #bcd4e1);
+  --text-muted: light-dark(#4d6a7b, #9dbaca);
+  --accent-color: light-dark(#0b6796, #7cc8ef);
+  --border-color: light-dark(#d3e6f0, #25485d);
+
+  /* Copper, for buttons and the visitor's own messages */
+  --copper: #b85a1b;
+  --copper-hover: #97430f;
+  --on-copper: #ffffff;
+
+  /* The sky behind the chat, from top to bottom */
+  --sky-top: light-dark(#a5d8f3, #0b2131);
+  --sky-middle: light-dark(#d5eefb, #143549);
+  --sky-bottom: light-dark(#ffeedd, #4f3425);
   --bg-pattern-image: url('/bg-light.png');
+  --bg-pattern-blend: multiply;
+
+  --shadow-sm: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2));
+  --shadow-md: 0 4px 6px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+  --shadow-bubble: 0 2px 8px light-dark(rgba(18, 72, 104, 0.14), rgba(0, 0, 0, 0.35));
+  --shadow-panel: 0 6px 24px light-dark(rgba(18, 72, 104, 0.16), rgba(0, 0, 0, 0.4));
+  --scrollbar-thumb: light-dark(#b3cfde, #35596e);
+  --scrollbar-track: transparent;
 }
 
-/* Dark Theme */
+.light {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-pattern-image: url('/bg-dark.png');
+  --bg-pattern-blend: screen;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --bg-app: #1e1f22;
-    --bg-sidebar: #2b2d31;
-    --bg-sidebar-hover: #35373c;
-    --bg-chat: #313338;
-    --bg-message-bot: #2b2d31;
-    --bg-message-user: #394254; /* Tinted darker */
-    --text-primary: #f2f3f5;
-    --text-secondary: #b5bac1;
-    --text-muted: #949ba4;
-    --border-color: #1e1f22;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
-    --scrollbar-thumb: #1a1b1e;
     --bg-pattern-image: url('/bg-dark.png');
+    --bg-pattern-blend: screen;
   }
-}
-
-/* Manual Dark Theme Trigger */
-.dark {
-  --bg-app: #1e1f22;
-  --bg-sidebar: #2b2d31;
-  --bg-sidebar-hover: #3f4147;
-  --bg-chat: #313338;
-  --bg-message-bot: #2b2d31;
-  --bg-message-user: #394254;
-  --text-primary: #f2f3f5;
-  --text-secondary: #b5bac1;
-  --text-muted: #949ba4;
-  --border-color: #1e1f22;
-  --scrollbar-thumb: #1a1b1e;
-  --bg-pattern-image: url('/bg-dark.png');
 }
 
 /* Reset and Base Styles */
@@ -90,6 +90,11 @@ a:hover {
   text-decoration: underline;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
 /* Scrollbar Styling */
 ::-webkit-scrollbar {
   width: 8px;
@@ -110,8 +115,24 @@ a:hover {
 .app-container {
   display: flex;
   height: 100vh;
-  width: 100vw;
+  height: 100dvh; /* Without the part a phone's browser bars cover */
+  width: 100%;
   overflow: hidden;
+}
+
+/* On a wide screen, the three panels float on the sky */
+@media (min-width: 1025px) {
+  .app-container {
+    padding: 14px;
+    gap: 14px;
+    background: linear-gradient(180deg, var(--sky-top), var(--sky-middle));
+  }
+  .app-container > .sidebar, .app-container > .chat-container, .app-container > .right-panel {
+    border: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-panel);
+  }
 }
 
 /* Sidebar Utilities */
@@ -130,7 +151,10 @@ a:hover {
     position: fixed;
     top: 0;
     left: 0;
-    height: 100vh;
+    height: 100dvh;
+    width: min(300px, 86vw);
+    border-radius: 0 20px 20px 0;
+    overflow: hidden;
     transform: translateX(-100%);
   }
   .sidebar.open {
@@ -143,7 +167,7 @@ a:hover {
   padding: 16px;
   font-weight: 700;
   font-size: 1.2rem;
-  border-bottom: 1px solid var(--bg-app);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -160,7 +184,7 @@ a:hover {
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 6px;
+  border-radius: 12px;
   cursor: pointer;
   color: var(--text-secondary);
   transition: background-color var(--transition-speed);
@@ -171,13 +195,18 @@ a:hover {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: var(--bg-app);
+  background-color: #0b6796;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--accent-color);
+  color: #ffffff;
 }
+/* A colour each, like the contacts in a chat app */
+.nav-item:nth-child(2) .nav-item-avatar { background-color: var(--copper); }
+.nav-item:nth-child(3) .nav-item-avatar { background-color: #2b7a58; }
+.nav-item:nth-child(4) .nav-item-avatar { background-color: #7a4a9e; }
+.nav-item:nth-child(5) .nav-item-avatar { background-color: #ad4468; }
 
 .nav-item-content {
   display: flex;
@@ -199,6 +228,10 @@ a:hover {
   text-overflow: ellipsis;
 }
 
+a.nav-item:hover {
+  text-decoration: none;
+}
+
 .nav-item:hover, .nav-item.active {
   background-color: var(--bg-sidebar-hover);
   color: var(--text-primary);
@@ -212,7 +245,7 @@ a:hover {
 .sidebar-footer {
   padding: 16px;
   background-color: var(--bg-sidebar);
-  border-top: 1px solid var(--bg-app);
+  border-top: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -322,9 +355,12 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  background-image: var(--bg-pattern-image);
-  background-repeat: repeat;
-  background-size: 400px;
+  background-image:
+    var(--bg-pattern-image),
+    linear-gradient(180deg, var(--sky-top), var(--sky-middle) 50%, var(--sky-bottom));
+  background-repeat: repeat, no-repeat;
+  background-size: 400px, 100% 100%;
+  background-blend-mode: var(--bg-pattern-blend), normal;
 }
 
 /* Individual Message Styles */
@@ -342,13 +378,17 @@ a:hover {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: var(--bg-sidebar);
+  background-color: var(--bg-tint);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   color: var(--accent-color);
   overflow: hidden;
+}
+.message-group.user .message-avatar {
+  background-color: var(--copper);
+  color: var(--on-copper);
 }
 
 .message-avatar img {
@@ -361,6 +401,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
   max-width: 80%;
 }
 .message-group.user .message-content {
@@ -377,26 +418,25 @@ a:hover {
 }
 .message-time {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-weight: 400;
 }
 
 .message-bubble {
   background-color: var(--bg-message-bot);
   padding: 12px 16px;
-  border-radius: 8px;
-  border-top-left-radius: 0;
+  border-radius: 16px;
+  border-top-left-radius: 4px;
   color: var(--text-primary);
   line-height: 1.5;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-bubble);
 }
 
 .message-group.user .message-bubble {
-  background-color: var(--bg-message-user);
-  border-radius: 8px;
-  border-top-right-radius: 0;
-  border-top-left-radius: 8px;
-  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--copper), #a04813);
+  border-radius: 16px;
+  border-top-right-radius: 4px;
+  color: var(--on-copper);
 }
 
 .message-bubble img {
@@ -434,25 +474,32 @@ a:hover {
 }
 
 .highlight-section {
-  background-color: rgba(88, 101, 242, 0.15); /* Soft accent flash */
+  background-color: color-mix(in srgb, var(--accent-color) 16%, transparent); /* Soft accent flash */
 }
 
 /* Rich Markdown Rendering in Messages */
 .message-bubble h3 {
   margin-top: 0;
   margin-bottom: 8px;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .message-bubble blockquote {
   border-left: 4px solid var(--accent-color);
-  background-color: var(--bg-sidebar); 
-  padding: 8px 12px;
+  background-color: var(--bg-tint);
+  padding: 10px 14px;
   margin: 8px 0;
-  border-radius: 4px;
-  color: var(--text-secondary);
+  border-radius: 0 10px 10px 0;
+  color: var(--text-primary);
+}
+
+.message-bubble a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .message-bubble ul {
@@ -472,12 +519,17 @@ a:hover {
 }
 
 .message-bubble code {
-  background-color: var(--bg-app);
+  background-color: var(--bg-tint);
   padding: 2px 4px;
   border-radius: 4px;
   font-family: monospace;
   font-size: 0.9em;
   color: var(--accent-color);
+}
+
+/* Whatever is in a copper bubble has to be readable on copper */
+.message-group.user .message-bubble :is(strong, h3, code, a) {
+  color: inherit;
 }
 
 /* Supported Service Icons */
@@ -566,14 +618,17 @@ a:hover {
 }
 
 .info-block h4 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  font-size: 0.95rem;
+  color: var(--text-primary);
   font-weight: 700;
   margin-bottom: 8px;
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.info-block h4 svg {
+  color: var(--accent-color);
 }
 
 .info-text {
@@ -597,13 +652,13 @@ a:hover {
   gap: 6px;
   background-color: var(--bg-chat);
   padding: 12px;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid var(--border-color);
 }
 
 .version-badge {
-  background-color: var(--accent-color);
-  color: white;
+  background-color: var(--copper);
+  color: var(--on-copper);
   padding: 2px 8px;
   border-radius: 4px;
   font-size: 0.85rem;
@@ -629,16 +684,56 @@ a:hover {
   background-color: var(--bg-chat);
   border: 1px solid var(--border-color);
   padding: 10px 12px;
-  border-radius: 6px;
+  border-radius: 10px;
+  min-height: 44px;
   color: var(--text-primary);
   font-size: 0.9rem;
+  font-weight: 600;
   transition: all var(--transition-speed);
 }
-.dl-btn:hover {
+/* The first group is for the visitor's own system */
+.dl-group:first-child a.dl-btn {
+  background-color: var(--copper);
+  color: var(--on-copper);
+  border-color: transparent;
+}
+a.dl-btn:hover, .dl-group:first-child a.dl-btn:hover {
   text-decoration: none;
-  background-color: var(--accent-color);
-  color: white;
-  border-color: var(--accent-color);
+  background-color: var(--copper-hover);
+  color: var(--on-copper);
+  border-color: transparent;
+}
+
+.dl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dl-group + .dl-group {
+  margin-top: 12px;
+}
+.dl-group h5 {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.dl-needs {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: -6px;
+}
+
+/* A download that isn't out yet */
+.dl-btn-soon {
+  background-color: transparent;
+  border-style: dashed;
+  border-color: var(--text-muted);
+  color: var(--text-secondary);
+  font-weight: 400;
+  cursor: default;
+}
+.dl-soon {
+  margin-left: auto;
+  font-size: 0.8rem;
 }
 
 .mobile-close-btn {
@@ -650,7 +745,10 @@ a:hover {
     position: fixed;
     top: 0;
     right: 0;
-    height: 100vh;
+    height: 100dvh;
+    width: min(320px, 88vw);
+    border-radius: 20px 0 0 20px;
+    overflow: hidden;
     transform: translateX(100%);
   }
   .right-panel.open {
@@ -688,7 +786,7 @@ a:hover {
 }
 
 .pill-button {
-  background-color: var(--bg-message-user);
+  background-color: var(--bg-tint);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
   padding: 10px 18px;
@@ -700,9 +798,9 @@ a:hover {
 }
 
 .pill-button:hover:not(.disabled) {
-  background-color: var(--accent-color);
-  color: white;
-  border-color: var(--accent-color);
+  background-color: var(--copper-hover);
+  color: var(--on-copper);
+  border-color: transparent;
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
@@ -753,7 +851,7 @@ a:hover {
 
 /* Friendly Manifesto Badge Theme Adapting */
 .friendly-badge { height: 32px; width: auto; transition: transform var(--transition-speed); }
-.friendly-badge.friendlyhub-badge { width: 80%; height: auto; }
+.friendly-badge.store-badge { width: 80%; height: auto; }
 .friendly-badge:hover { transform: translateY(-1px); }
 
 /* Default (light) */
@@ -977,9 +1075,10 @@ html.dark .adaptive-img-light { display: none; }
 .chat-input-form input {
   width: 100%;
   padding: 12px 48px 12px 16px; /* Space for send btn */
-  border-radius: 20px 20px 4px 20px; /* Speech bubble effect */
+  min-height: 46px;
+  border-radius: 22px 22px 6px 22px; /* Speech bubble effect */
   border: 1px solid var(--border-color);
-  background-color: var(--bg-sidebar);
+  background-color: var(--bg-field);
   color: var(--text-primary);
   outline: none;
   font-family: inherit;
@@ -989,7 +1088,7 @@ html.dark .adaptive-img-light { display: none; }
 
 .chat-input-form input:focus {
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 25%, transparent);
 }
 
 .chat-input-form input:disabled {
@@ -1001,11 +1100,11 @@ html.dark .adaptive-img-light { display: none; }
   position: absolute;
   right: 6px;
   bottom: 6px;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background-color: var(--accent-color);
-  color: white;
+  background-color: var(--copper);
+  color: var(--on-copper);
   border: none;
   display: flex;
   align-items: center;
@@ -1014,8 +1113,8 @@ html.dark .adaptive-img-light { display: none; }
   transition: background-color var(--transition-speed), transform 0.1s ease;
 }
 
-.send-btn:hover {
-  background-color: var(--accent-hover);
+.send-btn:hover:not(:disabled) {
+  background-color: var(--copper-hover);
 }
 
 .send-btn:active {
@@ -1086,5 +1185,34 @@ html.dark .adaptive-img-light { display: none; }
     color: var(--text-muted);
     font-size: 0.85rem;
     white-space: normal;
+  }
+}
+
+/* More room for the messages on a phone */
+@media (max-width: 768px) {
+  .messages-area {
+    padding: 18px 12px;
+    gap: 18px;
+  }
+  .message-group {
+    gap: 8px;
+  }
+  .message-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .message-content {
+    max-width: calc(100% - 40px);
+  }
+  .chat-input-area {
+    padding: 12px;
+  }
+}
+
+/* Not switched off, as the messages would stay invisible without their animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
