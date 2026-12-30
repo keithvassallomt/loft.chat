@@ -61,8 +61,14 @@ macOS asks before Loft can send notifications, see whether a Focus is on, or use
 Loft needs Windows 11.
 
 1. Download the `.exe` installer from the [releases page](https://github.com/keithvassallomt/loft/releases)
-2. Run it and follow the steps
-3. Open Loft from the Start menu
+2. Run it. The installer isn't signed yet, so Windows may warn about it: choose **More info**, then **Run anyway**
+3. Loft installs without any more questions, then opens. From then on, it is in the Start menu
+
+### New Versions
+
+On macOS and Windows, Loft asks GitHub once a day whether there is a newer version. When there is one, a green arrow appears at the bottom of the rail, and clicking it opens the download page. Install the new version over the old one: your logins and settings stay. Loft never installs anything by itself. If you don't want it to ask, turn off **Tell me about new versions** in Loft's settings.
+
+On Linux, Loft doesn't check. The FriendlyHub version is updated along with your other Flatpaks, and the other packages are on the releases page.
 
 ## Installing a Service
 
@@ -88,7 +94,7 @@ loft --service=whatsapp
 open -n -b chat.loft.Loft --args --service=whatsapp
 ```
 ```powershell [Windows]
-loft.exe --service=whatsapp
+start loft.exe --service=whatsapp
 ```
 :::
 
@@ -114,7 +120,7 @@ Open the service's settings in the hub and click **Remove**. You'll be asked whe
 
 ## Command-Line Options
 
-These are the same on every system. On macOS, put them after `open -n -b chat.loft.Loft --args`, and on Windows, use `loft.exe`.
+These are the same on every system. On macOS, put them after `open -n -b chat.loft.Loft --args`, and on Windows, use `start loft.exe` instead of `loft`.
 
 ```
 loft                                Launch the hub
@@ -122,6 +128,7 @@ loft --service=<name>               Open/focus a service (whatsapp, messenger, s
                                      telegram, element, talk)
 loft --service=<name> --minimized   Start that service hidden in the tray (runs in the
                                      background; its window isn't shown)
+loft --quit                         Close the Loft that is running
 loft -v / --verbose                 Accepted for compatibility; currently has no
                                      effect (nothing reads it yet).
 ```

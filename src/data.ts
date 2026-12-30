@@ -113,7 +113,7 @@ Loft is available for Linux, macOS and Windows!
 > - **DMG** (macOS 15 or later, Apple silicon)
 >
 > **Windows:**
-> - **EXE** installer (Windows 11)`,
+> - **EXE** installer (Windows 11). It isn't signed yet, so Windows may warn about it: choose **More info**, then **Run anyway**.`,
     isUser: false,
   },
 

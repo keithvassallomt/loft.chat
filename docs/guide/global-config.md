@@ -52,6 +52,14 @@ Turns on developer mode: Shift+right-click inside a service opens Chromium's own
 "debug": true
 ```
 
+### `checkUpdates`
+
+**macOS and Windows only.** Whether Loft asks GitHub once a day if there is a [newer version](/guide/getting-started#new-versions). It only tells you about it and never installs one. Absent means `true`.
+
+```json
+"checkUpdates": false
+```
+
 ### `reopenDetached`
 
 Whether a service you've detached into its own window (see [Unified View & Grid](/guide/unified-view-grid)) reopens that way the next time Loft starts. Absent means `true`. Set it to `false` to have every detached service sit back in the rail at startup instead — nothing is undetached, it's just parked until you show it.

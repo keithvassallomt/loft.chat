@@ -200,7 +200,7 @@ Starting Loft again with `--service` shows that service in the Loft that is alre
 open -n -b chat.loft.Loft --args --service=slack
 ```
 ```powershell [Windows]
-loft.exe --service=slack
+start loft.exe --service=slack
 ```
 :::
 

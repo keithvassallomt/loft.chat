@@ -28,11 +28,11 @@ const botReplies = [
   },
   {
     keywords: ['source', 'github', 'repo', 'open source', 'license'],
-    response: "### `100% Open Source`\nLoft is entirely open-source (GPL-3.0-or-later)! It's TypeScript top to bottom — main process, sandboxed preloads, and renderer — with a Svelte 5 (runes) + Vite hub as the manager UI, and hand-rolled D-Bus integration via `dbus-next` (no native/C dependencies)."
+    response: "### `100% Open Source`\nLoft is entirely open-source (GPL-3.0-or-later)! Nearly all of it is TypeScript: main process, sandboxed preloads, and renderer, with a Svelte 5 (runes) + Vite hub as the manager UI, and hand-rolled D-Bus integration on Linux via `dbus-next`. Small native helpers do what Electron can't on Windows (in Rust) and macOS (in Objective-C++)."
   },
   {
     keywords: ['platform', 'distro', 'linux', 'ubuntu', 'fedora', 'arch', 'debian', 'flatpak', 'flathub', 'appimage', 'rpm', 'deb', 'macos', 'macbook', 'apple', 'dmg', 'windows', 'microsoft'],
-    response: "### Linux, macOS and Windows 🐧🍎🪟\n- **Linux**: the **.deb** for Debian-based distros, the **.rpm** for Red Hat-based ones, and **Flatpak** or **AppImage** for everything else.\n- **macOS**: a **.dmg** for macOS 15 or later on Apple silicon.\n- **Windows**: an **.exe** installer for Windows 11."
+    response: "### Linux, macOS and Windows 🐧🍎🪟\n- **Linux**: the **.deb** for Debian-based distros, the **.rpm** for Red Hat-based ones, and **Flatpak** or **AppImage** for everything else.\n- **macOS**: a **.dmg** for macOS 15 or later on Apple silicon.\n- **Windows**: an **.exe** installer for Windows 11. It isn't signed yet, so Windows may warn about it: choose **More info**, then **Run anyway**."
   },
   {
     keywords: ['service', 'whatsapp', 'messenger', 'slack', 'telegram', 'element', 'nextcloud', 'talk', 'support'],
@@ -40,7 +40,7 @@ const botReplies = [
   },
   {
     keywords: ['architecture', 'electron', 'under the hood', 'chrome', 'rust', 'webrtc', 'video', 'call', 'how it works'],
-    response: "### Not an Electron Wrapper — Just Electron ⚡\nLoft is a single self-contained Electron 43 app that bundles Chromium directly, so voice, video, and screen-share calls all run in-process — no external browser, no separate daemon. Sandboxed preloads take over badge scraping and notification interception, and the tray + D-Bus integration is hand-rolled with `dbus-next`!"
+    response: "### Not an Electron Wrapper — Just Electron ⚡\nLoft is a single self-contained Electron app that bundles Chromium directly, so voice, video, and screen-share calls all run in-process — no external browser, no separate daemon. Sandboxed preloads take over badge scraping and notification interception, and the tray + D-Bus integration is hand-rolled with `dbus-next`!"
   },
   {
     keywords: ['dnd', 'do not disturb', 'notifications', 'badge'],
